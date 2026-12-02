@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eindpresentatie heftafel | Rick Fortuin</title>
+<style>
+  :root { --navy: #0b3a66; --ink: #16202e; --muted: #5b6573; --blue: #0e5a9c; --paper: #f4f6f9; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0a1420; color: #fff; font: 16px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+  .shell { max-width: 1280px; margin: 0 auto; padding: 16px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .top a { color: #9fc6ea; text-decoration: none; font-weight: 600; }
+  .top a:hover { text-decoration: underline; }
+  .top h1 { font-size: 18px; margin: 0; font-weight: 600; }
+
+  .viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #fff; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,.45); cursor: pointer; }
+  .stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+  .layer { position: absolute; inset: 0; }
+  .sl { position: absolute; inset: 0; opacity: 0; visibility: hidden; }
+  .sl.on { opacity: 1; visibility: visible; }
+  .sl img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
+  .bld { opacity: 0; }
+  .bld.shown { opacity: 1; }
+  #modelWrap { position: absolute; transform-origin: 50% 50%; }
+  #modelWrap canvas { display: block; width: 100% !important; height: 100% !important; }
+  .t1 { position: absolute; left: 40px; top: 24px; width: 1840px; text-align: right; font: 400 128px/1.02 "Trebuchet MS", "Fira Sans", "Segoe UI", sans-serif;
+        color: transparent; -webkit-text-stroke: 3px #fff; text-shadow: 4px 4px 6px rgba(0,0,0,.45); margin: 0; }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+  .btns { display: flex; gap: 8px; }
+  button { min-height: 44px; padding: 8px 16px; border-radius: 4px; border: 1.5px solid #3c6a96; background: transparent; color: #fff; font: 600 15px system-ui, sans-serif; cursor: pointer; }
+  button:hover { background: #12406c; }
+  button.primary { background: #f26b1d; border-color: #f26b1d; }
+  button.primary:hover { background: #d95a10; }
+  button:focus-visible { outline: 3px solid #2fb4e0; outline-offset: 2px; }
+  .count { font: 500 14px ui-monospace, monospace; color: #9fb6cc; }
+  .notes { margin-top: 14px; background: #fff; color: var(--ink); border-radius: 6px; padding: 18px 22px; border-top: 4px solid #f26b1d; }
+  .notes h2 { margin: 0 0 6px; font-size: 13px; font-family: ui-monospace, monospace; font-weight: 500; color: var(--blue); }
+  .notes p { margin: 0; max-width: 75ch; }
+  .hint { color: #9fb6cc; font-size: 13px; margin-top: 10px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top">
+    <a href="/project">← Terug naar projecten</a>
+    <h1>Eindpresentatie heftafel · Project Constructief Ontwerpen en Maintenance (jaar 1)</h1>
+  </div>
+
+  <div class="viewport" id="vp" aria-label="Presentatie, klik om verder te gaan">
+    <div class="stage" id="stage">
+      <div class="layer" id="bgL"></div>
+      <div class="layer" id="mdL"><div id="modelWrap"></div></div>
+      <div class="layer" id="fgL"></div>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="btns">
+      <button type="button" id="prev">Vorige</button>
+      <button type="button" class="primary" id="next">Volgende</button>
+    </div>
+    <span class="count" id="count">1 / 9</span>
+    <button type="button" id="full">Volledig scherm</button>
+  </div>
+
+  <section class="notes" aria-live="polite">
+    <h2 id="notesHead">Toelichting · dia 1</h2>
+    <p id="notes"></p>
+  </section>
+  <p class="hint">Bedienen met de pijltjestoetsen, spatie of een klik op de dia. Het 3D-model en de morph-overgangen draaien live in je browser.</p>
+</div>
+
+<script type="module">
+import * as THREE from './three.module.min.js';
+import { GLTFLoader } from './GLTFLoader.js';
+
+const EMU = 1920 / 12192000;
+const META = {"fg1":[0,0,1920,1080],"fg2":[0,0,1920,1080],"fg3":[0,0,817,897],"s3a0":[1235,246,1465,509],"s3a1":[900,240,1134,474],"s3a2":[889,118,1301,176],"s3a3":[789,899,911,1069],"s3a4":[632,930,792,1038],"s3a5":[906,930,1065,1038],"fg4":[124,118,616,191],"s4a0":[1052,564,1123,630],"s4a1":[1119,596,1384,633],"s4a2":[1371,429,1918,975],"fg5":[122,118,579,949],"fg6":[121,101,1872,1080],"fg7":[125,118,1829,831],"fg8":[121,27,1737,593],"fg9":[777,210,1182,925]};
+
+const NOTES = {
+  1: "Welkom bij onze eindpresentatie van Project Constructief Ontwerpen en Maintenance. Als Vector Engineering hebben we een heftafel voor motorfietsen ontworpen.",
+  2: "Onze opdrachtgever is Speed Maniac Racing Club (SMRC), een fictief bedrijf met een tiental eigen werkplaatsen dat ook materiaal verhuurt aan raceclubs met pitboxen. SMRC wil minimaal 650 heftafels. Monteurs werken vaak aan de onderkant van een motor. Op de juiste hoogte voorkom je rug- en gewrichtsklachten, en gaat het onderhoud veiliger en sneller. Snelheid staat voor SMRC voorop.",
+  3: "Bestaande heftafels klemmen minstens één wiel van de motor in. Aan dat wiel kun je dan niet werken. Ze zijn bovendien scherp geprijsd. En elke situatie vraagt een andere variant: verplaatsbaar of vast, automatisch of handmatig.",
+  4: "Onze oplossing is een schaarheftafel van S235 staal. In de scharen zitten pasbouten in plaats van glijlagers, dat scheelt kosten. Het frame is boven en onder identiek: drie rechthoekige tussenbalken en twee U-profielen als rails. Alleen het frame wordt gelast, de rest zit vast met bout-moerverbindingen. Zo is hij snel en goedkoop in serie te maken.",
+  5: "De tafel gaat omhoog met een hydraulische pomp die je bedient met een voetpedaal. Met de stopcilinder en een fokkerpin zet je de tafel op de gewenste hoogte vast. Dan kan de druk van de cilinder af, en dat verlengt de levensduur van de cilinder.",
+  6: "Op verzoek van de klant is er een rijdende en een vaste variant. Ze zijn verder identiek, alleen het laatste onderdeel verschilt: een ingekocht zwenkwiel met rem, of een klem voor een vaste opstelling. Zo blijven de kosten laag.",
+  7: "Om de motor vast te zetten gebruiken we een ingekochte mini-heftafel. Die plaats je pas onder de motor als hij op de tafel staat, op de blauw gemarkeerde plek, en je zet hem vast met een pin en een veiligheidspin. Zo blijven beide wielen vrij voor onderhoud.",
+  8: "Uitbreidingen: aan de voorkant van het tafelblad kan een wielklem worden vastgezet met twee pinnen en een veiligheidspin, en hij is ook weer af te halen. De schans is los te halen, zodat de tafel in de transportkist past.",
+  9: "Bedankt voor jullie aandacht. Samengevat: de tafel draagt meer dan 450 kg met een veiligheidsfactor van 1,5 en past door een deur van 900 x 2100 mm. Met ongeveer 710 euro zitten we 60 euro boven budget. Dat kan omlaag met een goedkopere antislip en minder U-profielen. Zijn er vragen?",
+};
+
+// overgang naar deze dia, zoals in PowerPoint
+const TRANS = { 2: ['wipe', 1000], 3: ['push', 1000], 4: ['cover', 1000], 5: ['morph', 2000], 6: ['morph', 2000], 7: ['morph', 2000], 8: ['morph', 2000], 9: ['fade', 700] };
+// klik-animaties per dia: elke stap is een lijst van [laag, effect, vertraging ms, duur ms]
+const BUILDS = {
+  3: [[['s3a0', 'fade', 0, 500], ['s3a1', 'fade', 0, 500], ['s3a2', 'fade', 0, 400]],
+      [['s3a3', 'fade', 0, 500], ['s3a4', 'flyL', 500, 2000], ['s3a5', 'flyR', 500, 2000]]],
+  4: [[['s4a0', 'appear', 0, 0], ['s4a1', 'appear', 0, 0], ['s4a2', 'fade', 0, 500]]],
+};
+
+const stage = document.getElementById('stage'), vp = document.getElementById('vp');
+const bgL = document.getElementById('bgL'), fgL = document.getElementById('fgL'), wrap = document.getElementById('modelWrap');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function fit() { stage.style.transform = `scale(${vp.clientWidth / 1920})`; }
+new ResizeObserver(fit).observe(vp); fit();
+
+// dia's opbouwen
+const S = {};
+for (let n = 1; n <= 9; n++) {
+  const bg = document.createElement('div'); bg.className = 'sl'; bg.dataset.s = n;
+  const bi = new Image(); bi.src = `bg${n}.jpg`; bi.alt = ''; Object.assign(bi.style, { left: 0, top: 0, width: '1920px', height: '1080px' }); bg.append(bi);
+  const fg = document.createElement('div'); fg.className = 'sl'; fg.dataset.s = n;
+  const add = (key, extra) => { const b = META[key]; if (!b) return null; const im = new Image(); im.src = `${key}.webp`; im.alt = '';
+    Object.assign(im.style, { left: b[0] + 'px', top: b[1] + 'px', width: (b[2] - b[0]) + 'px', height: (b[3] - b[1]) + 'px' });
+    if (extra) im.className = extra; fg.append(im); return im; };
+  add('fg' + n);
+  const parts = {};
+  (BUILDS[n] || []).flat().forEach(([k]) => parts[k] = add(k, 'bld'));
+  if (n === 1) { const h = document.createElement('p'); h.className = 't1'; h.innerHTML = 'Project heftafel<br>motorfiets'; fg.append(h); }
+  bgL.append(bg); fgL.append(fg);
+  S[n] = { bg, fg, parts };
+}
+
+// ---------- 3D ----------
+const CFG = await (await fetch('model3d.json')).json();
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+wrap.append(renderer.domElement);
+const scene = new THREE.Scene();
+const pivot = new THREE.Group(), inner = new THREE.Group(); pivot.add(inner); scene.add(pivot);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.6));
+const d1 = new THREE.DirectionalLight(0xfff1e0, 1.6); d1.position.set(0.4, 1, 0.8); scene.add(d1);
+const d2 = new THREE.DirectionalLight(0xdfe8ff, 0.9); d2.position.set(-0.8, 0.5, 0.6); scene.add(d2);
+const camera = new THREE.PerspectiveCamera(45, 1, 1e5, 1e9);
+const K = 409e-6 * 36e6, D = 60000 * 180 / Math.PI;
+const gltf = await new GLTFLoader().loadAsync('heftafel.glb');
+const model = gltf.scene; model.scale.setScalar(K);
+model.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = new THREE.MeshStandardMaterial({ color: 0xd4d7dc, metalness: 0.2, roughness: 0.55, flatShading: true, side: THREE.DoubleSide }); } });
+inner.add(model);
+
+function state(n) {
+  const c = CFG[n]; if (!c) return null;
+  const [x, y, w, h, r] = c.frame;
+  const t = Math.tan(c.fov / 60000 * Math.PI / 360);
+  const vpSz = c.vp ? +c.vp : Math.max(c.ext[0], c.ext[1]);
+  return {
+    x: x * EMU, y: y * EMU, w: w * EMU, h: h * EMU, r: r === 270 ? -90 : r,
+    tanV: t * c.ext[1] / vpSz, cam: new THREE.Vector3(...c.cam), pre: new THREE.Vector3(...c.pre), post: new THREE.Vector3(...c.post),
+    q: new THREE.Quaternion().setFromEuler(new THREE.Euler(c.rot[0] / D, c.rot[1] / D, c.rot[2] / D, 'ZYX')),
+  };
+}
+const lerp = (a, b, t) => a + (b - a) * t;
+function mix(a, b, t) {
+  return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t), r: lerp(a.r, b.r, t), tanV: lerp(a.tanV, b.tanV, t),
+    cam: a.cam.clone().lerp(b.cam, t), pre: a.pre.clone().lerp(b.pre, t), post: a.post.clone().lerp(b.post, t), q: a.q.clone().slerp(b.q, t) };
+}
+function draw(s) {
+  Object.assign(wrap.style, { left: s.x + 'px', top: s.y + 'px', width: s.w + 'px', height: s.h + 'px', transform: `rotate(${s.r}deg)` });
+  renderer.setSize(Math.max(2, Math.round(s.w)), Math.max(2, Math.round(s.h)), false);
+  inner.position.copy(s.pre); pivot.quaternion.copy(s.q); pivot.position.copy(s.post);
+  camera.aspect = s.w / s.h; camera.fov = 2 * Math.atan(s.tanV) * 180 / Math.PI; camera.updateProjectionMatrix();
+  camera.position.copy(s.cam); camera.lookAt(s.cam.x, s.cam.y, 0);
+  renderer.render(scene, camera);
+}
+
+// ---------- navigatie ----------
+let cur = 1, step = 0, busy = false;
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const counter = document.getElementById('count'), notesEl = document.getElementById('notes'), notesHead = document.getElementById('notesHead');
+
+function show(n) {
+  for (const k in S) { const on = +k === n; S[k].bg.classList.toggle('on', on); S[k].fg.classList.toggle('on', on);
+    S[k].bg.style.cssText = S[k].fg.style.cssText = ''; }
+  const st = state(n); wrap.style.display = st ? 'block' : 'none'; wrap.style.opacity = 1; if (st) draw(st);
+  counter.textContent = `${n} / 9`; notesHead.textContent = `Toelichting · dia ${n}`; notesEl.textContent = NOTES[n];
+}
+function resetBuilds(n, done) {
+  Object.values(S[n].parts).forEach(p => { p.classList.toggle('shown', !!done); p.style.transition = ''; p.style.transform = ''; p.style.opacity = ''; });
+}
+function animate(dur, fn) {
+  return new Promise(res => { if (reduce || dur === 0) { fn(1); return res(); }
+    const t0 = performance.now(); const f = now => { const t = Math.min(1, (now - t0) / dur); fn(t); t < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+}
+async function goTo(n, dir) {
+  if (busy || n < 1 || n > 9) return; busy = true;
+  const from = cur; cur = n; step = 0;
+  resetBuilds(n, dir < 0);
+  if (dir < 0) step = (BUILDS[n] || []).length;
+  const [kind, dur] = dir > 0 ? (TRANS[n] || ['none', 0]) : (TRANS[from] && TRANS[from][0] === 'morph' ? ['morph', 1200] : ['fade', 400]);
+  const A = S[from], B = S[n];
+  B.bg.classList.add('on'); B.fg.classList.add('on');
+  const sa = state(from), sb = state(n);
+  const els = [B.bg, B.fg];
+  const setB = css => els.forEach(e => Object.assign(e.style, css));
+  if (kind === 'morph' && sa && sb) {
+    wrap.style.display = 'block';
+    await animate(dur, t => { const e = ease(t); setB({ opacity: e }); [A.bg, A.fg].forEach(x => x.style.opacity = 1 - e); draw(mix(sa, sb, e)); });
+  } else {
+    // 3D volgt de nieuwe dia mee
+    if (sb) { wrap.style.display = 'block'; draw(sb); } else if (!sa) wrap.style.display = 'none';
+    await animate(dur, t => {
+      const e = ease(t);
+      let css = {};
+      if (kind === 'fade' || kind === 'morph') css = { opacity: e };
+      if (kind === 'wipe') css = { clipPath: `inset(0 ${100 - e * 100}% 0 0)` };
+      if (kind === 'cover') css = { transform: `translateX(${(1 - e) * 1920}px)` };
+      if (kind === 'push') { css = { transform: `translateY(${(1 - e) * 1080}px)` }; [A.bg, A.fg].forEach(x => x.style.transform = `translateY(${-e * 1080}px)`); }
+      setB(css);
+      if (sb) { wrap.style.transform = `${css.transform || ''} rotate(${sb.r}deg)`; wrap.style.opacity = css.opacity ?? 1; wrap.style.clipPath = ''; }
+      if (sa && !sb) wrap.style.opacity = 1 - e;
+    });
+  }
+  show(n); busy = false;
+}
+async function next() {
+  if (busy) return;
+  const b = BUILDS[cur] || [];
+  if (step < b.length) {
+    busy = true; const grp = b[step++];
+    await Promise.all(grp.map(([k, fx, delay, dur]) => new Promise(res => setTimeout(async () => {
+      const el = S[cur].parts[k];
+      if (fx === 'appear') { el.classList.add('shown'); return res(); }
+      const off = fx === 'flyL' ? -1100 : fx === 'flyR' ? 1100 : 0;
+      el.classList.add('shown');
+      await animate(dur, t => { const e = 1 - Math.pow(1 - t, 3); el.style.opacity = fx === 'fade' ? e : 1; el.style.transform = off ? `translateX(${(1 - e) * off}px)` : ''; });
+      res();
+    }, reduce ? 0 : delay))));
+    busy = false; return;
+  }
+  goTo(cur + 1, 1);
+}
+function prev() { if (busy) return; goTo(cur - 1, -1); }
+
+document.getElementById('next').onclick = next;
+document.getElementById('prev').onclick = prev;
+vp.addEventListener('click', next);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+});
+document.getElementById('full').onclick = () => { const el = vp; (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen()).catch(() => {}); };
+addEventListener('resize', () => { const s = state(cur); if (s) draw(s); });
+show(1);
+</script>
+</body>
+</html>

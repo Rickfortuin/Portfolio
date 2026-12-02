@@ -97,6 +97,7 @@ export const older = [
     links: [
       { type: "verslag", href: Eindrapport },
       { type: "tekeningen", href: TekeningenHeftafel },
+      { type: "presentatie", href: process.env.PUBLIC_URL + "/heftafel/index.html" },
     ],
   },
   {
