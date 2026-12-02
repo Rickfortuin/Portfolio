@@ -11,6 +11,7 @@ import TekeningenHeftafel from "../Assets/HeftafelTekeningen.pdf";
 import Ontwerprapport from "../Assets/Ontwerprapport-5.pdf";
 import tekenpakket from "../Assets/TekenPakket-3.pdf";
 import projectMechatronica from "../Assets/Project Mechatronica Eindrapport-1.pdf";
+import greencyclRapport from "../Assets/Ontwerprapport_GreenCycl.pdf";
 
 // Link-soorten: code, verslag, tekeningen, film, presentatie, website
 export const recent = [
@@ -29,8 +30,8 @@ export const recent = [
     kind: "Schoolproject",
     img: greencycl,
     text:
-      "Recyclingproject waarin een automatische toevoer voor een granulaatmachine is ontwikkeld. Ik was verantwoordelijk voor de programmering en besturing van de machine.",
-    links: [],
+      "GreenCycl recyclet medisch polypropyleen tot granulaat. Wij ontwierpen een machine die de handmatige toevoer naar de transportband automatiseert, met zijarmen met zuignappen, een V-mes voor de omsnoeringsbanden en een lineaire actuator, aangestuurd met SFC en ladderlogica. Ik was verantwoordelijk voor de programmering en besturing. Het proof of concept liet zien dat de toevoer met één in plaats van twee operators kan.",
+    links: [{ type: "verslag", href: greencyclRapport }],
   },
   {
     title: "Afstandbestuurbare auto",
@@ -38,7 +39,8 @@ export const recent = [
     kind: "Eigen project",
     img: RCauto,
     text:
-      "Een auto die je met je smartphone bestuurt, aangestuurd door een ESP32. Het idee: Mario Kart naar de echte wereld brengen, inclusief een werkend pitsysteem.",
+      "Een auto die je met je smartphone bestuurt, aangestuurd door een ESP32, met een carrosserie naar de BMW M Hybrid V8. Het idee: Mario Kart naar de echte wereld brengen, inclusief een werkend pitsysteem.",
+    model: process.env.PUBLIC_URL + "/models/bmw-v8-hybrid.glb",
     links: [],
   },
 ];

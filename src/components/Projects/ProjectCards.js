@@ -1,5 +1,5 @@
-import React from "react";
-import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel, BsFileEarmarkText, BsGlobe2 } from "react-icons/bs";
+import React, { useState } from "react";
+import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel, BsFileEarmarkText, BsGlobe2, BsBox, BsImage } from "react-icons/bs";
 
 const LINKS = {
   code: { label: "Code", Icon: BsGithub },
@@ -11,11 +11,41 @@ const LINKS = {
 };
 
 function ProjectCard({ project, compact }) {
-  const { title, year, kind, img, text, links } = project;
+  const { title, year, kind, img, text, links, model } = project;
+  const [show3d, setShow3d] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  const toggle3d = () => {
+    if (!show3d && !ready) {
+      import("@google/model-viewer").then(() => setReady(true));
+    }
+    setShow3d(!show3d);
+  };
+
   return (
     <article className={"pcard" + (compact ? " pcard--compact" : "")}>
       <div className="pcard-img">
-        <img src={img} alt="" loading="lazy" />
+        {show3d ? (
+          ready ? (
+            <model-viewer
+              src={model}
+              alt={"3D-model van " + title}
+              camera-controls=""
+              auto-rotate=""
+              camera-orbit="-40deg 72deg auto"
+              field-of-view="24deg"
+              shadow-intensity="1"
+              exposure="1.1"
+              environment-image="neutral"
+              touch-action="pan-y"
+              class="pcard-3d"
+            ></model-viewer>
+          ) : (
+            <p className="pcard-loading">3D-model laden…</p>
+          )
+        ) : (
+          <img src={img} alt="" loading="lazy" />
+        )}
       </div>
       <div className="pcard-body">
         <div className="pcard-tags">
@@ -24,8 +54,13 @@ function ProjectCard({ project, compact }) {
         </div>
         <h3 className="pcard-title">{title}</h3>
         <p className="pcard-text">{text}</p>
-        {links.length > 0 && (
+        {(links.length > 0 || model) && (
           <div className="pcard-links">
+            {model && (
+              <button type="button" className="plink plink-btn" onClick={toggle3d} aria-pressed={show3d}>
+                {show3d ? <BsImage aria-hidden="true" /> : <BsBox aria-hidden="true" />} {show3d ? "Toon foto" : "Bekijk in 3D"}
+              </button>
+            )}
             {links.map(({ type, href }) => {
               const { label, Icon } = LINKS[type];
               return (
