@@ -25,7 +25,7 @@ export const recent = [
     kind: "Eigen product",
     img: helios,
     text:
-      "Machine learning is slim maar grillig, en een productielijn moet elke keer hetzelfde doen. Helios slaat die brug. Je annoteert beelden en traint een detectie- of classificatiemodel, en het station voorspelt op een trigger van een Siemens S7-1200 via Modbus TCP. Twijfelt het model, dan beslist de operator en wordt die keuze een nieuw label. Een nieuw model gaat pas live als het op dezelfde testbeelden door de poort komt, en trainen gebeurt alleen als de machine stilstaat. De kern draait in Rust, zonder Python, in 11 tot 15 ms per trigger, en valt bij twijfel terug in plaats van te falen. Tot nu toe getest met een nagebootste PLC.",
+      "Machine learning ontwikkelt zich razendsnel. Er is meer kennis beschikbaar dan ooit, maar nog weinig systemen die echt deterministisch werken, en dat is precies wat een productielijn vraagt. Voor dat gat heb ik zelf software ontwikkeld: Helios. Het vormt de brug tussen de PLC en de camera, met de nieuwste ontwikkelingen in machine learning. De kern is geschreven in Rust, voor snelheid en robuustheid.",
     links: [],
   },
   {
