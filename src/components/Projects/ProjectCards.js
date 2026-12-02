@@ -1,64 +1,44 @@
 import React from "react";
-import Card from "react-bootstrap/Card";
-import Button from "react-bootstrap/Button";
-import { CgWebsite } from "react-icons/cg";
-import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel } from "react-icons/bs";
+import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel, BsFileEarmarkText, BsGlobe2 } from "react-icons/bs";
 
-function ProjectCards(props) {
+const LINKS = {
+  code: { label: "Code", Icon: BsGithub },
+  verslag: { label: "Verslag", Icon: BsFileEarmarkText },
+  tekeningen: { label: "Tekeningen", Icon: BsFillPencilFill },
+  film: { label: "Film", Icon: BsYoutube },
+  presentatie: { label: "Presentatie", Icon: BsEasel },
+  website: { label: "Website", Icon: BsGlobe2 },
+};
+
+function ProjectCard({ project, compact }) {
+  const { title, year, kind, img, text, links } = project;
   return (
-    <Card className="project-card-view">
-      <Card.Img variant="top" src={props.imgPath} alt="card-img" />
-      <Card.Body>
-        <Card.Title>{props.title}</Card.Title>
-        <Card.Text style={{ textAlign: "justify" }}>
-          {props.description}
-        </Card.Text>
-        {props.ghLink && (
-        <Button variant="primary" href={props.ghLink} target="_blank">
-          <BsGithub /> &nbsp;
-          {props.isBlog ? "Blog" : "Code"}
-        </Button>)}
-        {"\n"}
-        {"\n"}
-
-        {/* If the component contains Demo link and if it's not a Blog then, it will render the below component  */}
-
-        {!props.isBlog && props.demoLink && (
-          <Button
-            variant="primary"
-            href={props.demoLink}
-            target="_blank"
-            style={{ marginLeft: "10px" }}
-          >
-            <CgWebsite /> &nbsp;
-            {"Verslag"}
-          </Button>
-          
+    <article className={"pcard" + (compact ? " pcard--compact" : "")}>
+      <div className="pcard-img">
+        <img src={img} alt="" loading="lazy" />
+      </div>
+      <div className="pcard-body">
+        <div className="pcard-tags">
+          <span className="tag tag--year">{year}</span>
+          <span className="tag">{kind}</span>
+        </div>
+        <h3 className="pcard-title">{title}</h3>
+        <p className="pcard-text">{text}</p>
+        {links.length > 0 && (
+          <div className="pcard-links">
+            {links.map(({ type, href }) => {
+              const { label, Icon } = LINKS[type];
+              return (
+                <a key={type} href={href} target="_blank" rel="noreferrer" className="plink">
+                  <Icon aria-hidden="true" /> {label}
+                </a>
+              );
+            })}
+          </div>
         )}
-        {"\n"}
-        {"\n"}
-        {props.film && (
-          <Button variant="primary" href={props.film} target="_blank">
-          <BsYoutube /> &nbsp;
-          {props.isBlog ? "Blog" : "Film"}
-          </Button>
-        )}  
-      
-      {props.presentation && (
-          <Button variant="primary" href={props.presentation} target="_blank">
-          <BsEasel /> &nbsp;
-          {"Presentatie"}
-          </Button>
-        )}
-
-      {props.drawing && (
-          <Button variant="primary" href={props.drawing} target="_blank">
-          <BsFillPencilFill/> &nbsp;
-          {props.isBlog ? "Blog" : "Tekeningen"}
-          </Button>
-        )}  
-      </Card.Body>
-    </Card>
+      </div>
+    </article>
   );
 }
-export default ProjectCards;
+
+export default ProjectCard;

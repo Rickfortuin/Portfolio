@@ -1,19 +1,14 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
 
 function Footer() {
-  let date = new Date();
-  let year = date.getFullYear();
+  const year = new Date().getFullYear();
   return (
-    <Container fluid className="footer">
-      <Row>
-        <Col md="4" className="footer-copywright"></Col>
-        <Col md="4" className="footer-copywright">
-          <h3>© {year} Rick Fortuin</h3>
-        </Col>
-        
-      </Row>
-    </Container>
+    <footer className="footer">
+      <div className="wrap footer-inner">
+        <span>© {year} Rick Fortuin</span>
+        <span>Spijkenisse · rick.j.fortuin@gmail.com</span>
+      </div>
+    </footer>
   );
 }
 

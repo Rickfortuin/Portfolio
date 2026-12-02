@@ -1,56 +1,60 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import Particle from "../Particle";
-import Github from "./Github";
-import Techstack from "./Techstack";
-import Aboutcard from "./AboutCard";
-import laptopImg from "../../Assets/about.png";
-import Toolstack from "./Toolstack";
 import Experience from "./Experience";
+
+const skills = [
+  ["Werktuigbouwkunde", ["Autodesk Inventor", "Fusion", "3D CAD", "FEM (FEMAP / NX Nastran)", "Technisch tekenen", "Sterkteberekeningen"]],
+  ["Automatisering", ["Siemens PLC's", "Robotprogrammering", "Automation Studio", "Regeltechniek", "MATLAB", "FAT / SAT"]],
+  ["Data & software", ["Python", "Machine learning (PyTorch)", "Neurale netwerken", "Data-analyse", "VBA", "Excel", "JavaScript / React"]],
+  ["Werkwijze", ["Projectmatig werken (IPMA)", "Presentaties maken en geven", "Stakeholdermanagement"]],
+];
+
+const interests = ["Machine learning en kunstmatige intelligentie", "Waterpolo", "Bolderen", "Motorsport: Formule 1, Le Mans, simracing"];
 
 function About() {
   return (
-    <Container fluid className="about-section">
-      <Particle />
-      <Container>
-        <Row style={{ justifyContent: "center", padding: "10px" }}>
-          <Col
-            md={7}
-            style={{
-              justifyContent: "center",
-              paddingTop: "30px",
-              paddingBottom: "50px",
-            }}
-          >
-            <h1 style={{ fontSize: "2.1em", paddingBottom: "20px" }}>
-              Wie ben  <strong className="purple">IK</strong>
-            </h1>
-            <Aboutcard />
-          </Col>
-          <Col
-            md={5}
-            style={{ paddingTop: "120px", paddingBottom: "50px" }}
-            className="about-img"
-          >
-            <img src={laptopImg} alt="about" className="img-fluid" />
-          </Col>
-        </Row>
+    <main className="page">
+      <header className="page-head wrap">
+        <p className="eyebrow">Over mij</p>
+        <h1 className="page-title">Werktuigbouwkundige met een voorliefde voor besturing</h1>
+        <p className="lead">
+          Ik ben Rick Fortuin uit Spijkenisse. Ik zit in het vierde jaar van de hbo-opleiding Werktuigbouwkunde aan de Hogeschool
+          Rotterdam, met als specialisatie industriële automatisering. In mijn vrije tijd leer ik graag nieuwe vaardigheden en werk
+          ik aan projecten die ik interessant vind.
+        </p>
+      </header>
+
+      <section className="wrap section">
         <Experience />
-        <h1 className="project-heading">
-           <strong className="purple">Programmeertalen </strong> waar ik ervaring mee heb
-        </h1>
+      </section>
 
-        <Techstack />
+      <section className="wrap section">
+        <h2 className="section-title">Vaardigheden</h2>
+        <div className="skills">
+          {skills.map(([group, items]) => (
+            <div key={group} className="skill-group">
+              <h3 className="label">{group}</h3>
+              <ul className="tags">
+                {items.map((s) => (
+                  <li key={s} className="tag">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <h1 className="project-heading"> Gebruikte  
-
-          <strong className="purple"> Hulpmiddelen</strong> 
-        </h1>
-        <Toolstack />
-
-        <Github />
-      </Container>
-    </Container>
+      <section className="wrap section">
+        <h2 className="section-title">Buiten de studie</h2>
+        <ul className="plain-list">
+          {interests.map((i) => (
+            <li key={i}>{i}</li>
+          ))}
+        </ul>
+        <blockquote className="quote">“Begin met wat interessant is, dan leer je vanzelf nieuwe dingen.”</blockquote>
+      </section>
+    </main>
   );
 }
 

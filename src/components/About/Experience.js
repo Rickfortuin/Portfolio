@@ -1,5 +1,4 @@
 import React from "react";
-import { Row, Col } from "react-bootstrap";
 
 const werk = [
   {
@@ -78,32 +77,26 @@ function Item({ periode, titel, plek, punten }) {
 
 function Experience() {
   return (
-    <Row className="xp-section">
-      <Col md={7}>
-        <h2 className="xp-heading">
-          <strong className="purple">Werkervaring</strong>
-        </h2>
+    <div className="xp">
+      <div>
+        <h2 className="section-title">Werkervaring</h2>
         {werk.map((w) => (
           <Item key={w.titel + w.periode} {...w} />
         ))}
-      </Col>
-      <Col md={5}>
-        <h2 className="xp-heading">
-          <strong className="purple">Opleiding</strong>
-        </h2>
+      </div>
+      <div>
+        <h2 className="section-title">Opleiding</h2>
         {opleiding.map((o) => (
           <Item key={o.titel} {...o} />
         ))}
-        <h2 className="xp-heading" style={{ marginTop: "30px" }}>
-          <strong className="purple">Certificaten</strong>
-        </h2>
+        <h2 className="section-title xp-gap">Certificaten</h2>
         {certificaten.map(([naam, info]) => (
           <div className="xp-cert" key={naam}>
             {naam} <span>{info}</span>
           </div>
         ))}
-      </Col>
-    </Row>
+      </div>
+    </div>
   );
 }
 
