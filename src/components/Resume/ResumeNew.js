@@ -26,7 +26,7 @@ function ResumeNew() {
           <AiOutlineDownload aria-hidden="true" /> Download pdf
         </a>
       </header>
-      <section className="wrap section cv-sheet">
+      <section className="wrap section cv-sheet" id="cv">
         <Document file={pdf} loading={<p className="lead">Cv wordt geladen…</p>}>
           <Page pageNumber={1} width={width} renderTextLayer={false} />
         </Document>

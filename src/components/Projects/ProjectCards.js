@@ -11,7 +11,7 @@ const LINKS = {
 };
 
 function ProjectCard({ project, compact }) {
-  const { title, year, kind, img, text, links, model } = project;
+  const { id, title, year, kind, img, text, links, model } = project;
   const [show3d, setShow3d] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -23,7 +23,7 @@ function ProjectCard({ project, compact }) {
   };
 
   return (
-    <article className={"pcard" + (compact ? " pcard--compact" : "")}>
+    <article id={id} className={"pcard reveal" + (compact ? " pcard--compact" : "")} data-year={year}>
       <div className="pcard-img">
         {show3d ? (
           ready ? (

@@ -16,6 +16,7 @@ import greencyclRapport from "../Assets/Ontwerprapport_GreenCycl.pdf";
 // Link-soorten: code, verslag, tekeningen, film, presentatie, website
 export const recent = [
   {
+    id: "p-ai-datacampus",
     title: "Programmaplan AI Datacampus Rotterdam",
     year: "Jaar 4",
     kind: "Minor",
@@ -25,6 +26,7 @@ export const recent = [
     links: [{ type: "presentatie", href: process.env.PUBLIC_URL + "/ai-datacampus.html" }],
   },
   {
+    id: "p-greencycl",
     title: "GreenCycl",
     year: "Jaar 3",
     kind: "Schoolproject",
@@ -34,6 +36,7 @@ export const recent = [
     links: [{ type: "verslag", href: greencyclRapport }],
   },
   {
+    id: "p-auto",
     title: "Afstandbestuurbare auto",
     year: "Jaar 2",
     kind: "Eigen project",
@@ -47,6 +50,7 @@ export const recent = [
 
 export const older = [
   {
+    id: "p-simrig",
     title: "Simrig",
     year: "Jaar 2",
     kind: "Eigen project",
@@ -59,6 +63,7 @@ export const older = [
     ],
   },
   {
+    id: "p-aandrijfsystemen",
     title: "Aandrijfsystemen (besturingen en samenhang)",
     year: "Jaar 2",
     kind: "Schoolproject",
@@ -68,6 +73,7 @@ export const older = [
     links: [{ type: "film", href: "https://youtu.be/FXvLa_f0A_g" }],
   },
   {
+    id: "p-sorteermachine",
     title: "Project Mechatronica en Constructief Ontwerpen",
     year: "Jaar 2",
     kind: "Schoolproject",
@@ -81,6 +87,7 @@ export const older = [
     ],
   },
   {
+    id: "p-heftafel",
     title: "Project Constructief Ontwerpen en Maintenance",
     year: "Jaar 1",
     kind: "Schoolproject",
@@ -93,6 +100,7 @@ export const older = [
     ],
   },
   {
+    id: "p-zonnepaneel",
     title: "Project Mechatronica",
     year: "Jaar 1",
     kind: "Schoolproject",

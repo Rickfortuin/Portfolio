@@ -7,15 +7,19 @@ import Footer from "./components/Footer";
 import Resume from "./components/Resume/ResumeNew";
 import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
+import Reveal from "./components/Reveal";
+import { TourProvider } from "./components/Tour/Tour";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./style.css";
 
 function App() {
   return (
     <Router>
+      <TourProvider>
       <div className="app">
         <Navbar />
         <ScrollToTop />
+        <Reveal />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/project" element={<Projects />} />
@@ -25,6 +29,7 @@ function App() {
         </Routes>
         <Footer />
       </div>
+      </TourProvider>
     </Router>
   );
 }

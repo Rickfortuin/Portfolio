@@ -27,11 +27,11 @@ function About() {
         <Experience />
       </section>
 
-      <section className="wrap section">
+      <section className="wrap section" id="vaardigheden">
         <h2 className="section-title">Vaardigheden</h2>
         <div className="skills">
           {skills.map(([group, items]) => (
-            <div key={group} className="skill-group">
+            <div key={group} className="skill-group reveal">
               <h3 className="label">{group}</h3>
               <ul className="tags">
                 {items.map((s) => (

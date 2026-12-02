@@ -58,7 +58,7 @@ const certificaten = [
 
 function Item({ periode, titel, plek, punten }) {
   return (
-    <div className="xp-item">
+    <div className="xp-item reveal">
       <div className="xp-date">{periode}</div>
       <div>
         <div className="xp-title">{titel}</div>
@@ -78,7 +78,7 @@ function Item({ periode, titel, plek, punten }) {
 function Experience() {
   return (
     <div className="xp">
-      <div>
+      <div id="werkervaring">
         <h2 className="section-title">Werkervaring</h2>
         {werk.map((w) => (
           <Item key={w.titel + w.periode} {...w} />
@@ -89,12 +89,14 @@ function Experience() {
         {opleiding.map((o) => (
           <Item key={o.titel} {...o} />
         ))}
-        <h2 className="section-title xp-gap">Certificaten</h2>
-        {certificaten.map(([naam, info]) => (
-          <div className="xp-cert" key={naam}>
-            {naam} <span>{info}</span>
-          </div>
-        ))}
+        <div id="certificaten" className="xp-gap">
+          <h2 className="section-title">Certificaten</h2>
+          {certificaten.map(([naam, info]) => (
+            <div className="xp-cert" key={naam}>
+              {naam} <span>{info}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );

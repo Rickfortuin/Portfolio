@@ -6,6 +6,7 @@ import photo from "../../Assets/rick.jpg";
 import cv from "../../Assets/CV Rick Fortuin-2026.pdf";
 import ProjectCard from "../Projects/ProjectCards";
 import { recent } from "../../data/projects";
+import { useTour } from "../Tour/Tour";
 
 const facts = [
   ["Opleiding", "Bachelor Werktuigbouwkunde, Hogeschool Rotterdam (4e jaar)"],
@@ -16,9 +17,10 @@ const facts = [
 ];
 
 function Home() {
+  const { openChooser } = useTour();
   return (
     <main>
-      <section className="hero">
+      <section className="hero" id="hero">
         <div className="wrap hero-grid">
           <div className="hero-text">
             <p className="status">
@@ -26,15 +28,17 @@ function Home() {
               Zoekt een afstudeerstage · februari – juli 2027
             </p>
             <h1 className="hero-name">
-              Rick
-              <br />
-              Fortuin
+              <span className="hn">Rick</span>
+              <span className="hn">Fortuin</span>
             </h1>
             <p className="hero-sub">
               Werktuigbouwkundige in opleiding, gespecialiseerd in industriële automatisering. Ik koppel mechanica aan
               besturing: van constructie en sterkteberekening tot robot, PLC en data.
             </p>
             <div className="hero-actions">
+              <button type="button" className="btn-tour" onClick={openChooser}>
+                Start rondleiding
+              </button>
               <Link to="/project" className="btn-solid">
                 Bekijk projecten
               </Link>
@@ -69,7 +73,7 @@ function Home() {
             Meer over mijn ervaring →
           </Link>
         </div>
-        <dl className="facts">
+        <dl className="facts reveal" id="facts">
           {facts.map(([k, v]) => (
             <div key={k} className="fact">
               <dt>{k}</dt>
@@ -79,7 +83,7 @@ function Home() {
         </dl>
       </section>
 
-      <section className="wrap section">
+      <section className="wrap section" id="recent">
         <div className="section-row">
           <h2 className="section-title">Recente projecten</h2>
           <Link to="/project" className="textlink">
@@ -93,7 +97,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="contact">
+      <section className="contact" id="contact">
         <div className="wrap contact-inner">
           <div>
             <h2 className="section-title">Contact</h2>
