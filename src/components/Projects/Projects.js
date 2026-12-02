@@ -16,7 +16,7 @@ function Projects() {
 
       <section className="wrap section">
         <h2 className="section-title">Recente projecten</h2>
-        <div className="pgrid">
+        <div className="pgrid pgrid--recent">
           {recent.map((p) => (
             <ProjectCard key={p.title} project={p} />
           ))}

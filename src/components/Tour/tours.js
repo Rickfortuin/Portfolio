@@ -80,6 +80,7 @@ export const TOURS = {
     steps: [
       S.greencycl("Een machine die de toevoer naar een granulaatlijn automatiseert, met zijarmen met zuignappen, een V-mes en een lineaire actuator. Ik programmeerde de besturing in SFC en ladderlogica."),
       S.vanRennes("Bij Van Rennes koppel ik een robot aan een PLC, bouw ik calculatietools in VBA en Python, analyseerde ik data van het elektriciteitsnet en diagnosticeerde ik een IoT-PLC van een containerbatterij."),
+      { route: "/project", target: "#p-helios", title: "Helios: machine learning aan de PLC", text: "Mijn eigen product: een station dat een model traint, op een PLC-trigger voorspelt en bij twijfel de operator laat beslissen. De kern draait in Rust, in 11 tot 15 ms per trigger.", highlight: ["Siemens S7-1200 via Modbus TCP", "11 tot 15 ms per trigger"] },
       S.auto("Een auto die je met je smartphone bestuurt via een ESP32. Het 3D-model draait nu voor je. Pak het vast om het zelf te draaien."),
       { route: "/project", target: "#p-aandrijfsystemen", title: "PLC en robotprogrammering", text: "Besturingen en aansluitschema's toegepast op één systeem: het automatiseren van een basculebrug.", highlight: ["PLC-besturing"] },
       { route: "/project", target: "#p-sorteermachine", title: "Mechatronica", text: "Een sorteermachine op een Raspberry Pico met MicroPython, met ontwerprapport en tekenpakket.", highlight: ["Raspberry Pico en MicroPython"] },

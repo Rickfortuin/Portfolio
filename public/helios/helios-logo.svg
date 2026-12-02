@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><defs>
+<radialGradient id="hsun" gradientUnits="userSpaceOnUse" cx="120" cy="116" r="100"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".45" stop-color="#ffb321"/><stop offset="1" stop-color="#f26b1d"/></radialGradient>
+<linearGradient id="hring" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="236" y2="236"><stop offset="0" stop-color="#2fd0e6"/><stop offset="1" stop-color="#0e5a9c"/></linearGradient>
+</defs>
+<g fill="none" stroke="url(#hring)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M22 56 V22 H56"/><path d="M234 56 V22 H200"/><path d="M22 200 V234 H56"/><path d="M234 200 V234 H200"/></g>
+<g stroke="url(#hsun)" stroke-width="9" stroke-linecap="round"><line x1="128.0" y1="60.0" x2="128.0" y2="34.0"/><line x1="163.0" y1="67.4" x2="170.0" y2="55.3"/><line x1="186.9" y1="94.0" x2="209.4" y2="81.0"/><line x1="198.0" y1="128.0" x2="212.0" y2="128.0"/><line x1="186.9" y1="162.0" x2="209.4" y2="175.0"/><line x1="163.0" y1="188.6" x2="170.0" y2="200.7"/><line x1="128.0" y1="196.0" x2="128.0" y2="222.0"/><line x1="93.0" y1="188.6" x2="86.0" y2="200.7"/><line x1="69.1" y1="162.0" x2="46.6" y2="175.0"/><line x1="58.0" y1="128.0" x2="44.0" y2="128.0"/><line x1="69.1" y1="94.0" x2="46.6" y2="81.0"/><line x1="93.0" y1="67.4" x2="86.0" y2="55.3"/></g>
+<circle cx="128" cy="128" r="56" fill="url(#hsun)"/>
+<path d="M128.0 104.0 L148.8 116.0 L148.8 140.0 L128.0 152.0 L107.2 140.0 L107.2 116.0Z" fill="#0b2a44"/>
+<g stroke="#8a3605" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round"><line x1="128.0" y1="104.0" x2="183.4" y2="136.0"/><line x1="148.8" y1="116.0" x2="148.8" y2="180.0"/><line x1="148.8" y1="140.0" x2="93.4" y2="172.0"/><line x1="128.0" y1="152.0" x2="72.6" y2="120.0"/><line x1="107.2" y1="140.0" x2="107.2" y2="76.0"/><line x1="107.2" y1="116.0" x2="162.6" y2="84.0"/></g>
+<circle cx="121" cy="119" r="5.5" fill="#fff" fill-opacity=".9"/></svg>

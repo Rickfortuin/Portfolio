@@ -6,6 +6,7 @@ import Simrig from "../Assets/Projects/Simrig.png";
 import abs from "../Assets/Projects/ABS.png";
 import greencycl from "../Assets/Projects/GreenCycl.jpg";
 import aiDatacampus from "../Assets/Projects/AIDatacampus.jpg";
+import helios from "../Assets/Projects/Helios.jpg";
 import Eindrapport from "../Assets/Eindrapport.pdf";
 import TekeningenHeftafel from "../Assets/HeftafelTekeningen.pdf";
 import Ontwerprapport from "../Assets/Ontwerprapport-5.pdf";
@@ -15,6 +16,18 @@ import greencyclRapport from "../Assets/Ontwerprapport_GreenCycl.pdf";
 
 // Link-soorten: code, verslag, tekeningen, film, presentatie, website
 export const recent = [
+  {
+    id: "p-helios",
+    featured: true,
+    title: "Helios",
+    tagline: "Van camerabeeld naar beslissing aan de productielijn",
+    year: "Jaar 4",
+    kind: "Eigen product",
+    img: helios,
+    text:
+      "Machine learning is slim maar grillig, en een productielijn moet elke keer hetzelfde doen. Helios slaat die brug. Je annoteert beelden en traint een detectie- of classificatiemodel, en het station voorspelt op een trigger van een Siemens S7-1200 via Modbus TCP. Twijfelt het model, dan beslist de operator en wordt die keuze een nieuw label. Een nieuw model gaat pas live als het op dezelfde testbeelden door de poort komt, en trainen gebeurt alleen als de machine stilstaat. De kern draait in Rust, zonder Python, in 11 tot 15 ms per trigger, en valt bij twijfel terug in plaats van te falen. Tot nu toe getest met een nagebootste PLC.",
+    links: [],
+  },
   {
     id: "p-ai-datacampus",
     title: "Programmaplan AI Datacampus Rotterdam",

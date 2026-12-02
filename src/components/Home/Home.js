@@ -91,7 +91,7 @@ function Home() {
             Alle projecten →
           </Link>
         </div>
-        <div className="pgrid">
+        <div className="pgrid pgrid--recent">
           {recent.map((p) => (
             <ProjectCard key={p.title} project={p} />
           ))}
