@@ -191,7 +191,7 @@ function HeliosAnim() {
           <circle key={i} cx="27" cy={22 + i * 13} r="3.5" fill={(i === 0 && beam) || (i === 3 && ok) ? (i === 3 ? "#7fd18b" : "#ffb321") : "#24425f"} />
         ))}
         <text x="56" y="32" fontFamily="Archivo, sans-serif" fontSize="18" fontWeight="700" fill="#ffffff">PLC</text>
-        <text x="56" y="50" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#9fc6ea">S7-1200</text>
+        <text x="56" y="50" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#9fc6ea">besturing</text>
         <text x="56" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill={ok ? "#7fd18b" : beam ? "#ffb321" : "#5d7f9f"}>
           {ok ? "OK ✓" : beam || p1 > 0 ? "trigger" : "wacht"}
         </text>

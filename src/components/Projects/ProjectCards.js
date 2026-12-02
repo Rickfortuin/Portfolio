@@ -12,7 +12,7 @@ const LINKS = {
 };
 
 function ProjectCard({ project, compact }) {
-  const { id, title, tagline, year, kind, img, text, links, model, featured, anim } = project;
+  const { id, title, tagline, year, kind, img, text, links, model, orbit, featured, anim } = project;
   const [show3d, setShow3d] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -33,7 +33,7 @@ function ProjectCard({ project, compact }) {
               alt={"3D-model van " + title}
               camera-controls=""
               auto-rotate=""
-              camera-orbit="-40deg 72deg auto"
+              camera-orbit={orbit || "-40deg 72deg auto"}
               field-of-view="24deg"
               shadow-intensity="1"
               exposure="1.1"

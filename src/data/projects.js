@@ -48,6 +48,8 @@ export const recent = [
     text:
       "Bij GreenCycl zetten operators medisch kunststofafval nog met de hand op de transportband. Wij ontwierpen een machine die dat overneemt: zijarmen met zuignappen houden de doos open, een V-mes snijdt de omsnoeringsbanden door en een lineaire actuator duwt het materiaal de lijn in. Ik schreef de besturing in SFC en ladderlogica. Het proof of concept liet zien dat het met één operator kan in plaats van twee, met veel minder direct contact met vervuild afval.",
     links: [{ type: "verslag", href: greencyclRapport }],
+    model: process.env.PUBLIC_URL + "/models/greencycl.glb",
+    orbit: "140deg 70deg auto",
   },
   {
     id: "p-auto",
@@ -113,6 +115,7 @@ export const older = [
       { type: "tekeningen", href: TekeningenHeftafel },
       { type: "presentatie", href: process.env.PUBLIC_URL + "/heftafel/index.html" },
     ],
+    model: process.env.PUBLIC_URL + "/models/heftafel.glb",
   },
   {
     id: "p-zonnepaneel",
