@@ -6,7 +6,6 @@ import Simrig from "../Assets/Projects/Simrig.png";
 import abs from "../Assets/Projects/ABS.png";
 import greencycl from "../Assets/Projects/GreenCycl.jpg";
 import aiDatacampus from "../Assets/Projects/AIDatacampus.jpg";
-import helios from "../Assets/Projects/Helios.jpg";
 import Eindrapport from "../Assets/Eindrapport.pdf";
 import TekeningenHeftafel from "../Assets/HeftafelTekeningen.pdf";
 import Ontwerprapport from "../Assets/Ontwerprapport-5.pdf";
@@ -19,12 +18,12 @@ export const recent = [
   {
     id: "p-helios",
     featured: true,
-    anim: "helios",
+    hover: "helios",
     title: "Helios",
     tagline: "Van camerabeeld naar beslissing aan de productielijn",
     year: "Jaar 4",
     kind: "Eigen product",
-    img: helios,
+    logo: process.env.PUBLIC_URL + "/helios/helios-logo.svg",
     text:
       "Machine learning ontwikkelt zich razendsnel. Er is meer kennis beschikbaar dan ooit, maar nog weinig systemen die echt deterministisch werken, en dat is precies wat een productielijn vraagt. Voor dat gat heb ik zelf software ontwikkeld: Helios. Het vormt de brug tussen de PLC en de camera, met de nieuwste ontwikkelingen in machine learning. De kern is geschreven in Rust, voor snelheid en robuustheid.",
     links: [],
@@ -35,6 +34,7 @@ export const recent = [
     year: "Jaar 4",
     kind: "Minor",
     img: aiDatacampus,
+    hover: { iframe: process.env.PUBLIC_URL + "/ai-datacampus.html?embed=1#1" },
     text:
       "Hoe maak je van een stil stuk Rotterdam-Zuid een plek waar onderwijs en bedrijven elke dag samen aan AI werken? Met mijn team schreef ik er een programmaplan voor, volgens IPMA ICB4, met gemeente, onderwijs en bedrijfsleven aan tafel. Ik maakte de presentatie: interactief, met een werkende demo van het campusplatform.",
     links: [{ type: "presentatie", href: process.env.PUBLIC_URL + "/ai-datacampus.html" }],
@@ -60,6 +60,7 @@ export const recent = [
     text:
       "Mario Kart, maar dan echt. Dat was het idee achter deze auto: je bestuurt hem met je smartphone via een ESP32, en er hoort een werkend pitsysteem bij. De carrosserie is gemodelleerd naar de BMW M Hybrid V8. Draai hem hieronder zelf rond in 3D.",
     model: process.env.PUBLIC_URL + "/models/bmw-v8-hybrid.glb",
+    hover: "model",
     links: [],
   },
 ];
