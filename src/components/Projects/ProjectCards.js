@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import HeliosAnim from "./HeliosAnim";
 import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel, BsFileEarmarkText, BsGlobe2, BsBox, BsImage } from "react-icons/bs";
 
 const LINKS = {
@@ -11,7 +12,7 @@ const LINKS = {
 };
 
 function ProjectCard({ project, compact }) {
-  const { id, title, tagline, year, kind, img, text, links, model, featured } = project;
+  const { id, title, tagline, year, kind, img, text, links, model, featured, anim } = project;
   const [show3d, setShow3d] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -43,6 +44,8 @@ function ProjectCard({ project, compact }) {
           ) : (
             <p className="pcard-loading">3D-model laden…</p>
           )
+        ) : anim === "helios" ? (
+          <HeliosAnim />
         ) : (
           <img src={img} alt="" loading="lazy" />
         )}

@@ -19,6 +19,7 @@ export const recent = [
   {
     id: "p-helios",
     featured: true,
+    anim: "helios",
     title: "Helios",
     tagline: "Van camerabeeld naar beslissing aan de productielijn",
     year: "Jaar 4",
