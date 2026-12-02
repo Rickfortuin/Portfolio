@@ -7,12 +7,12 @@ function Type() {
       options={{
         strings: [
           "Student werktuigbouwkunde",
-          "Enthousiast",
-          "Leergierig",
-          "Serieus",
+          "Industriële automatisering",
+          "Robotica & PLC-besturing",
+          "Data-analyse",
+          "Projectmatig werken",
+          "Presentaties maken en geven",
           "Aanpakker",
-          "Sociaal",
-          "Hobbyist programmeur",
         ],
         autoStart: true,
         loop: true,

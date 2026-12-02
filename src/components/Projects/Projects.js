@@ -14,6 +14,8 @@ import Ontwerprapport from "../../Assets/Ontwerprapport-5.pdf";
 import tekenpakket from "../../Assets/TekenPakket-3.pdf";
 import projectMechatronica from "../../Assets/Project Mechatronica Eindrapport-1.pdf";
 import abs from "../../Assets/Projects/ABS.png";
+import greencycl from "../../Assets/Projects/GreenCycl.jpg";
+import aiDatacampus from "../../Assets/Projects/AIDatacampus.jpg";
 
 
 function Projects() {
@@ -28,6 +30,23 @@ function Projects() {
           Zowel schoolprojecten als persoonlijke projecten die ik heb gemaakt tijdens mijn opleiding werktuigbouwkunde aan de Hogeschool Rotterdam.
         </p>
         <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={greencycl}
+              isBlog={false}
+              title="GreenCycl"
+              description="In dit recyclingproject is een automatische toevoer voor een granulaatmachine ontwikkeld. Ik was verantwoordelijk voor de programmering en besturing van de machine."
+            />
+          </Col>
+
+          <Col md={4} className="project-card">
+            <ProjectCard
+              imgPath={aiDatacampus}
+              isBlog={false}
+              title="Programmaplan AI Datacampus Rotterdam (minor)"
+              description="Binnen de minor Programma- en projectmanagement schreven we een programmaplan voor een AI Datacampus in de Stadiondriehoek, volgens IPMA ICB4. Gemeente, onderwijs en bedrijfsleven werden daarin samengebracht. Ik maakte er een interactieve presentatie voor, met een werkende demo van het campusplatform."
+            />
+          </Col>
           <Col md={4} className="project-card">
             <ProjectCard
               imgPath={RCauto}

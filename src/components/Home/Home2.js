@@ -21,29 +21,27 @@ function Home2() {
               Mijn liefde voor werktuigbouwkunde begon toen ik al als klein kind keek naar de Formule 1 🏎️ en de 24 uur van Le Mans .
               Sindsdien ben ik gefascineerd door de techniek achter de machines en voertuigen die we dagelijks gebruiken.⚙️🔧
               <br />
-              <br />Tijdens mijn studie heb ik veel geleerd over
+              <br />
+              Inmiddels zit ik in het vierde jaar van de hbo-opleiding Werktuigbouwkunde aan de Hogeschool Rotterdam, met als specialisatie
               <i>
-                <b className="purple"> wiskunde, mechanica, automatiseren, productietechnieken, technisch tekenen en thermodynamica.</b>
+                <b className="purple"> industriële automatisering.</b>
+              </i>{" "}
+              Ik combineer een werktuigbouwkundige basis met praktijkervaring in
+              <i>
+                <b className="purple"> robotica, PLC-besturing en data-analyse.</b>
               </i>
               <br />
               <br />
-              Mijn interesse liggen in de &nbsp;
+              Bij <b className="purple">Van Rennes Industrial Automation</b> liep ik stage en werk ik nu parttime. Daar koppel ik een robot aan een PLC, bouw ik calculatietools in VBA en Python en gebruik ik data-analyse om technische systemen inzichtelijk te maken.
+              <br />
+              <br />
+              Daarnaast volg ik de minor <b className="purple">Programma- en projectmanagement</b> (IPMA-D) en maak en geef ik graag presentaties. In mijn vrije tijd verdiep ik me in
               <i>
-                <b className="purple">machinebouw </b> en dingen gerelateerd aan{" "}
-                <b className="purple">
-                  motorsport en voertuigentechniek.
-                </b>
+                <b className="purple"> machine learning en kunstmatige intelligentie.</b>
               </i>
               <br />
               <br />
-              Wanneer het kan probeer ik mijn vaardigheden te ontwikkelen zoals <b className="purple">technisch tekenen en programmeren</b> met interessante projecten. Daarbij maak ik gebruik van
-              <i>
-                <b className="purple">
-                  {" "}
-                  Visual Studio Code, Python, Autodesk Inventor en Fusion (voorheen Fusion 360)
-                </b>
-    
-              </i>
+              Van <b className="purple">februari tot en met juli 2027</b> zoek ik een afstudeerstage.
             </p>
           </Col>
           <Col md={4} className="myAvtar">

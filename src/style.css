@@ -741,3 +741,61 @@ button:focus {
 .fork-btn-inner::after {
   display: none !important;
 }
+
+/* --------- */
+/* Ervaring  */
+/* --------- */
+.xp-section {
+  text-align: left !important;
+  padding: 10px 10px 60px !important;
+}
+.xp-heading {
+  font-size: 1.8em !important;
+  padding-bottom: 15px !important;
+}
+.xp-item {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 0 18px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(117, 183, 43, 0.35);
+}
+.xp-date {
+  color: var(--imp-text-color);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.9em;
+  padding-top: 3px;
+  white-space: nowrap;
+}
+.xp-title {
+  font-weight: 600;
+  font-size: 1.1em;
+}
+.xp-place {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95em;
+}
+.xp-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.xp-list li {
+  margin-bottom: 3px;
+}
+.xp-list li::marker {
+  color: var(--imp-text-color);
+}
+.xp-cert {
+  padding: 10px 0;
+  border-top: 1px solid rgba(117, 183, 43, 0.35);
+}
+.xp-cert span {
+  display: block;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.9em;
+}
+@media (max-width: 767px) {
+  .xp-item {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,15 +11,18 @@ function AboutCard() {
             Hallo, ik ben  <span className="purple">Rick Fortuin </span>
             uit <span className="purple"> Spijkenisse, Nederland.</span>
             <br />
-            Ik op dit moment bezig met mijn HBO werktuigbouwkunde op de Hogeschool Rotterdam.
-          
+            Ik zit in het vierde jaar van de hbo-opleiding Werktuigbouwkunde aan de Hogeschool Rotterdam, met als specialisatie industriële automatisering.
             <br />
-            Tijdens mijn vrije tijd ben ik bezig met het leren van nieuwe vaardigheden zowel binnen als buiten het gebied van engineering daarbij werk ik meestal aan interessante projecten.
+            <br />
+            In mijn vrije tijd leer ik graag nieuwe vaardigheden, zowel binnen als buiten de engineering, en werk ik aan projecten die ik interessant vind.
             <br />
             <br />
             Los van mijn studie doe/volg ik:
           </p>
           <ul>
+            <li className="about-activity">
+              <ImPointRight /> Machine learning en kunstmatige intelligentie
+            </li>
             <li className="about-activity">
               <ImPointRight /> Waterpolo
             </li>

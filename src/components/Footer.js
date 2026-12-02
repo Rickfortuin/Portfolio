@@ -17,7 +17,7 @@ function Footer() {
           <h3></h3>
         </Col>
         <Col md="4" className="footer-copywright">
-          <h3>Copyright © {year} SB, All rights reserved.</h3>
+          <h3>© {year} Rick Fortuin</h3>
         </Col>
         
       </Row>
