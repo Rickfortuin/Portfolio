@@ -39,6 +39,10 @@
   .notes h2 { margin: 0 0 6px; font-size: 13px; font-family: ui-monospace, monospace; font-weight: 500; color: var(--blue); }
   .notes p { margin: 0; max-width: 75ch; }
   .hint { color: #9fb6cc; font-size: 13px; margin-top: 10px; }
+  body.embed { background: #fff; }
+  body.embed .shell { padding: 0; max-width: none; }
+  body.embed .top, body.embed .bar, body.embed .notes, body.embed .hint { display: none; }
+  body.embed .viewport { border-radius: 0; box-shadow: none; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -245,7 +249,15 @@ addEventListener('keydown', e => {
 });
 document.getElementById('full').onclick = () => { const el = vp; (document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen()).catch(() => {}); };
 addEventListener('resize', () => { const s = state(cur); if (s) draw(s); });
-show(1);
+// ingesloten weergave voor de rondleiding: ?embed=1&start=5&auto=1
+const Q = new URLSearchParams(location.search);
+if (Q.get('embed')) document.body.classList.add('embed');
+const startAt = Math.min(9, Math.max(1, +Q.get('start') || 1));
+cur = startAt; show(startAt);
+if (Q.get('auto')) {
+  const first = startAt, lastAuto = Math.min(8, startAt + 3);
+  setInterval(() => { if (busy) return; if (cur >= lastAuto) goTo(first, -1); else goTo(cur + 1, 1); }, 4200);
+}
 </script>
 </body>
 </html>

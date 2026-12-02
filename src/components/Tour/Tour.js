@@ -1,11 +1,28 @@
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { TOURS } from "./tours";
+import cv from "../../Assets/CV Rick Fortuin-2026.pdf";
 
 const TourContext = createContext(null);
 export const useTour = () => useContext(TourContext);
 
 const PAD = 10;
+const STORE = "rf-tour-progress";
+const DWELL = 8000; // ms per stap bij automatisch afspelen
+const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const load = () => {
+  try {
+    return JSON.parse(localStorage.getItem(STORE) || "null");
+  } catch (e) {
+    return null;
+  }
+};
+const save = (v) => {
+  try {
+    v ? localStorage.setItem(STORE, JSON.stringify(v)) : localStorage.removeItem(STORE);
+  } catch (e) {}
+};
 
 function findTarget(selector, timeout = 2500) {
   return new Promise((resolve) => {
@@ -20,62 +37,155 @@ function findTarget(selector, timeout = 2500) {
   });
 }
 
+// woorden in een element laten oplichten, en weer opruimen
+function highlight(el, phrases) {
+  const marks = [];
+  if (!el || !phrases) return () => {};
+  phrases.forEach((phrase) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement.closest("mark.tour-hl")) continue;
+      const i = node.data.indexOf(phrase);
+      if (i < 0) continue;
+      const range = document.createRange();
+      range.setStart(node, i);
+      range.setEnd(node, i + phrase.length);
+      const m = document.createElement("mark");
+      m.className = "tour-hl";
+      range.surroundContents(m);
+      marks.push(m);
+      break;
+    }
+  });
+  requestAnimationFrame(() => marks.forEach((m) => m.classList.add("is-on")));
+  return () =>
+    marks.forEach((m) => {
+      const p = m.parentNode;
+      if (!p) return;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+      p.normalize();
+    });
+}
+
+function CountUp({ value, prefix = "", suffix = "" }) {
+  const [n, setN] = useState(reduceMotion() ? value : 0);
+  useEffect(() => {
+    if (reduceMotion()) return setN(value);
+    let raf;
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / 1100);
+      setN(Math.round(value * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+  return (
+    <b>
+      {prefix}
+      {n}
+      {suffix}
+    </b>
+  );
+}
+
 export function TourProvider({ children }) {
   const [chooser, setChooser] = useState(false);
   const [tourKey, setTourKey] = useState(null);
-  const [step, setStep] = useState(0);
+  const [step, setStepState] = useState(0);
+  const [ended, setEnded] = useState(null);
+  const location = useLocation();
 
+  const setStep = useCallback((s) => setStepState(s), []);
   const openChooser = useCallback(() => setChooser(true), []);
-  const start = useCallback((key) => {
+  const start = useCallback((key, at = 0) => {
     setChooser(false);
-    setStep(0);
+    setEnded(null);
+    setStepState(at);
     setTourKey(key);
   }, []);
   const stop = useCallback(() => setTourKey(null), []);
+  const finish = useCallback(() => {
+    save(null);
+    setEnded(tourKey);
+    setTourKey(null);
+  }, [tourKey]);
+
+  // voortgang onthouden
+  useEffect(() => {
+    if (tourKey) save({ key: tourKey, step });
+  }, [tourKey, step]);
+
+  // rondleiding openen via de link, bijvoorbeeld ?tour=haskoning
+  useEffect(() => {
+    const key = new URLSearchParams(location.search).get("tour");
+    if (key && TOURS[key]) {
+      const t = setTimeout(() => start(key), 900);
+      return () => clearTimeout(t);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <TourContext.Provider value={{ openChooser }}>
       {children}
       {chooser && <Chooser onPick={start} onClose={() => setChooser(false)} />}
-      {tourKey && <TourRunner tour={TOURS[tourKey]} step={step} setStep={setStep} onStop={stop} />}
+      {tourKey && <TourRunner key={tourKey} tour={TOURS[tourKey]} step={step} setStep={setStep} onStop={stop} onFinish={finish} />}
+      {ended && (
+        <EndCard
+          tour={TOURS[ended]}
+          onClose={() => setEnded(null)}
+          onOther={() => {
+            setEnded(null);
+            setChooser(true);
+          }}
+          onRestart={() => start(ended)}
+        />
+      )}
     </TourContext.Provider>
   );
 }
 
-function Chooser({ onPick, onClose }) {
-  const first = useRef(null);
+function useEscape(fn) {
   useEffect(() => {
-    first.current && first.current.focus();
-    const onKey = (e) => e.key === "Escape" && onClose();
+    const onKey = (e) => e.key === "Escape" && fn();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [fn]);
+}
+
+function Chooser({ onPick, onClose }) {
+  const first = useRef(null);
+  const saved = load();
+  const resume = saved && TOURS[saved.key] && saved.step > 0 ? saved : null;
+  useEffect(() => {
+    first.current && first.current.focus();
+  }, []);
+  useEscape(onClose);
 
   return (
     <div className="tour-backdrop" onClick={onClose}>
-      <div
-        className="chooser"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="chooser-title"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="chooser" role="dialog" aria-modal="true" aria-labelledby="chooser-title" onClick={(e) => e.stopPropagation()}>
         <p className="eyebrow">Rondleiding</p>
         <h2 id="chooser-title" className="section-title">Waar wil je meer over weten?</h2>
+        {resume && (
+          <button type="button" className="chooser-resume" onClick={() => onPick(resume.key, resume.step)}>
+            Verder met {TOURS[resume.key].name.toLowerCase()} · stap {resume.step + 1} van {TOURS[resume.key].steps.length} →
+          </button>
+        )}
         <div className="chooser-grid">
-          {Object.entries(TOURS).map(([key, t], i) => (
-            <button
-              key={key}
-              ref={i === 0 ? first : null}
-              type="button"
-              className={"chooser-card is-" + t.color}
-              onClick={() => onPick(key)}
-            >
-              <span className="chooser-name">{t.name}</span>
-              <span className="chooser-blurb">{t.blurb}</span>
-              <span className="chooser-meta">{t.steps.length} stappen · ±1 minuut</span>
-            </button>
-          ))}
+          {Object.entries(TOURS)
+            .filter(([, t]) => !t.hidden)
+            .map(([key, t], i) => (
+              <button key={key} ref={i === 0 ? first : null} type="button" className={"chooser-card is-" + t.color} onClick={() => onPick(key)}>
+                <span className="chooser-name">{t.name}</span>
+                <span className="chooser-blurb">{t.blurb}</span>
+                <span className="chooser-meta">{t.steps.length} stappen · ±1 minuut</span>
+              </button>
+            ))}
         </div>
         <button type="button" className="chooser-close" onClick={onClose}>
           Sluiten
@@ -85,15 +195,75 @@ function Chooser({ onPick, onClose }) {
   );
 }
 
-function TourRunner({ tour, step, setStep, onStop }) {
+function EndCard({ tour, onClose, onOther, onRestart }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    ref.current && ref.current.focus();
+  }, []);
+  useEscape(onClose);
+  return (
+    <div className="tour-backdrop" onClick={onClose}>
+      <div
+        ref={ref}
+        tabIndex={-1}
+        className={"endcard is-" + tour.color}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="end-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="endcard-band">
+          <p className="eyebrow">Einde rondleiding</p>
+          <h2 id="end-title">{tour.company ? `Bedankt voor het kijken, ${tour.company}` : "Bedankt voor het kijken"}</h2>
+          <p>
+            Van februari tot en met juli 2027 zoek ik een afstudeerstage.
+            {tour.company ? ` Ik zou die graag bij ${tour.company} doen.` : ""} Laten we kennismaken.
+          </p>
+        </div>
+        <div className="endcard-actions">
+          <a className="btn-solid" href={cv} target="_blank" rel="noreferrer">
+            Download mijn cv
+          </a>
+          <a className="end-link" href="mailto:rick.j.fortuin@gmail.com">
+            rick.j.fortuin@gmail.com
+          </a>
+          <a className="end-link" href="https://www.linkedin.com/in/rick-fortuin-abb1632a7/" target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+        </div>
+        <div className="endcard-more">
+          <button type="button" onClick={onOther}>
+            Andere rondleiding kiezen
+          </button>
+          <button type="button" onClick={onRestart}>
+            Opnieuw bekijken
+          </button>
+          <button type="button" onClick={onClose}>
+            Sluiten
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function TourRunner({ tour, step, setStep, onStop, onFinish }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [rect, setRect] = useState(null);
   const [vw, setVw] = useState(window.innerWidth);
+  const [cardBox, setCardBox] = useState(null);
+  const [flash, setFlash] = useState(0);
+  const [playing, setPlaying] = useState(false);
   const elRef = useRef(null);
   const cardRef = useRef(null);
+  const touch = useRef(null);
   const s = tour.steps[step];
   const last = step === tour.steps.length - 1;
+  const dwell = s.media ? DWELL + 6000 : DWELL;
+
+  const goNext = useCallback(() => (last ? onFinish() : setStep(step + 1)), [last, onFinish, setStep, step]);
+  const goPrev = useCallback(() => step > 0 && setStep(step - 1), [setStep, step]);
 
   const measure = useCallback(() => {
     const el = elRef.current;
@@ -103,11 +273,14 @@ function TourRunner({ tour, step, setStep, onStop }) {
     setVw(window.innerWidth);
   }, []);
 
-  // naar de juiste pagina, element zoeken en in beeld brengen
+  // naar de juiste pagina, element zoeken, in beeld brengen en de stap laten gebeuren
   useEffect(() => {
     let cancelled = false;
+    let cleanup = () => {};
     setRect(null);
+    setCardBox(null);
     if (location.pathname !== s.route) {
+      setFlash((f) => f + 1);
       navigate(s.route);
       return;
     }
@@ -115,24 +288,28 @@ function TourRunner({ tour, step, setStep, onStop }) {
       if (cancelled) return;
       elRef.current = el;
       if (!el) return setRect({ missing: true });
-      // zorg dat het element zichtbaar is, ook als het nog niet in beeld was geschoven
       [el, el.closest(".reveal"), ...el.querySelectorAll(".reveal")].forEach((n) => n && n.classList.add("is-in"));
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduce = reduceMotion();
       const r = el.getBoundingClientRect();
       const behavior = reduce ? "auto" : "smooth";
-      if (r.height > window.innerHeight * 0.6) {
-        window.scrollTo({ top: window.scrollY + r.top - 96, behavior });
-      } else {
-        el.scrollIntoView({ block: "center", behavior });
-      }
-      setTimeout(() => !cancelled && measure(), reduce ? 50 : 550);
+      if (r.height > window.innerHeight * 0.6) window.scrollTo({ top: window.scrollY + r.top - 96, behavior });
+      else el.scrollIntoView({ block: "center", behavior });
+      setTimeout(() => {
+        if (cancelled) return;
+        measure();
+        cleanup = highlight(el, s.highlight);
+        if (s.action === "open3d") {
+          const b = [...el.querySelectorAll("button")].find((x) => x.textContent.includes("3D") && x.getAttribute("aria-pressed") !== "true");
+          b && b.click();
+        }
+      }, reduce ? 50 : 550);
     });
     return () => {
       cancelled = true;
+      cleanup();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, location.pathname]);
-
 
   useEffect(() => {
     window.addEventListener("scroll", measure, { passive: true });
@@ -146,25 +323,36 @@ function TourRunner({ tour, step, setStep, onStop }) {
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === "Escape") onStop();
-      if (e.key === "ArrowRight" && !last) setStep(step + 1);
-      if (e.key === "ArrowLeft" && step > 0) setStep(step - 1);
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") goPrev();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [step, last, setStep, onStop]);
+  }, [goNext, goPrev, onStop]);
+
+  // automatisch afspelen
+  useEffect(() => {
+    if (!playing || !rect) return;
+    const t = setTimeout(goNext, dwell);
+    return () => clearTimeout(t);
+  }, [playing, rect, goNext, dwell]);
 
   useLayoutEffect(() => {
-    rect && cardRef.current && cardRef.current.focus({ preventScroll: true });
+    if (!rect || !cardRef.current) return;
+    cardRef.current.focus({ preventScroll: true });
+    const b = cardRef.current.getBoundingClientRect();
+    setCardBox((prev) => (prev && Math.abs(prev.top - b.top) < 1 && Math.abs(prev.left - b.left) < 1 && Math.abs(prev.height - b.height) < 1 ? prev : { top: b.top, left: b.left, width: b.width, height: b.height }));
   }, [rect]);
 
-  // plek van de uitlegkaart: naast het element als er ruimte is, anders onder/boven; op smalle schermen onderaan
+  // plek van de uitlegkaart
+  const media = !!s.media;
+  const CW = media ? 560 : 380;
   let cardStyle = {};
   let docked = true;
   if (rect && !rect.missing && vw >= 700) {
     const vh = window.innerHeight;
-    const CW = 380;
-    const CH = (cardRef.current && cardRef.current.offsetHeight) || 240;
-    const top = Math.min(Math.max(80, rect.top), vh - CH - 16);
+    const CH = (cardRef.current && cardRef.current.offsetHeight) || (media ? 540 : 280);
+    const top = Math.min(Math.max(80, rect.top), Math.max(80, vh - CH - 16));
     if (rect.left + rect.width + 16 + CW < vw - 16) {
       cardStyle = { top, left: rect.left + rect.width + 16 };
       docked = false;
@@ -179,22 +367,52 @@ function TourRunner({ tour, step, setStep, onStop }) {
       docked = false;
     }
   }
+  if (!docked) cardStyle.width = CW;
+
+  // blauwdruklijn van het onderdeel naar de uitleg
+  let line = null;
+  if (rect && !rect.missing && !docked && cardBox) {
+    const cx = cardBox.left + cardBox.width / 2;
+    const cy = cardBox.top + Math.min(cardBox.height / 2, 60);
+    const sx = Math.min(Math.max(cx, rect.left), rect.left + rect.width);
+    const sy = Math.min(Math.max(cy, rect.top), rect.top + rect.height);
+    const ex = cx < rect.left ? cardBox.left + cardBox.width : cx > rect.left + rect.width ? cardBox.left : cx;
+    const ey = cy < rect.top ? cardBox.top + cardBox.height : cy > rect.top + rect.height ? cardBox.top : cy;
+    if (Math.hypot(ex - sx, ey - sy) > 8) line = { sx, sy, ex, ey };
+  }
+
+  const onTouchStart = (e) => (touch.current = e.touches[0].clientX);
+  const onTouchEnd = (e) => {
+    if (touch.current == null) return;
+    const dx = e.changedTouches[0].clientX - touch.current;
+    if (Math.abs(dx) > 50) dx < 0 ? goNext() : goPrev();
+    touch.current = null;
+  };
 
   return (
     <div className={"tour is-" + tour.color}>
       <div className="tour-shield" onClick={onStop} />
-      {rect && !rect.missing && (
-        <div className="tour-spot" style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }} />
+      {flash > 0 && <div key={flash} className="tour-flash" aria-hidden="true" />}
+      {rect && !rect.missing && <div className="tour-spot" style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }} />}
+      {line && (
+        <svg className="tour-line" aria-hidden="true" key={"l" + step}>
+          <line x1={line.sx} y1={line.sy} x2={line.ex} y2={line.ey} pathLength="1" />
+          <circle cx={line.sx} cy={line.sy} r="4" />
+          <circle cx={line.ex} cy={line.ey} r="4" />
+        </svg>
       )}
       {rect && (
         <div
           ref={cardRef}
           tabIndex={-1}
-          className={"tour-card" + (docked ? " is-docked" : "")}
+          className={"tour-card" + (docked ? " is-docked" : "") + (media ? " has-media" : "")}
           style={cardStyle}
           role="dialog"
           aria-live="polite"
           aria-label={tour.name}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          key={"c" + step}
         >
           <div className="tour-head">
             <span>{tour.short}</span>
@@ -202,22 +420,53 @@ function TourRunner({ tour, step, setStep, onStop }) {
               {step + 1} / {tour.steps.length}
             </span>
           </div>
-          <div className="tour-bar">
-            <i style={{ width: ((step + 1) / tour.steps.length) * 100 + "%" }} />
+          <div className="tour-dots" aria-label="Stappen">
+            {tour.steps.map((st, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-current={i === step ? "step" : undefined}
+                aria-label={`Stap ${i + 1}: ${st.title}`}
+                className={"tour-dot" + (i < step ? " is-done" : i === step ? " is-now" : "")}
+                onClick={() => setStep(i)}
+              />
+            ))}
           </div>
+          {playing && <div className="tour-timer" key={"t" + step} style={{ animationDuration: dwell + "ms" }} />}
           <h3 className="tour-title">{s.title}</h3>
           <p className="tour-text">{s.text}</p>
+          {s.stats && (
+            <div className="tour-stats">
+              {s.stats.map((st) => (
+                <div key={st.label} className="tour-stat">
+                  <CountUp value={st.value} prefix={st.prefix} suffix={st.suffix} />
+                  <span>{st.label}</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {s.media && (
+            <figure className="tour-media">
+              <iframe src={s.media.src} title={s.media.label} loading="lazy" />
+              <figcaption>{s.media.label}</figcaption>
+            </figure>
+          )}
           <div className="tour-actions">
-            <button type="button" className="tour-skip" onClick={onStop}>
-              Stoppen
-            </button>
+            <div>
+              <button type="button" className="tour-skip" onClick={onStop}>
+                Stoppen
+              </button>
+              <button type="button" className="tour-skip" onClick={() => setPlaying(!playing)} aria-pressed={playing}>
+                {playing ? "❚❚ Pauze" : "▶ Afspelen"}
+              </button>
+            </div>
             <div>
               {step > 0 && (
-                <button type="button" className="tour-btn is-ghost" onClick={() => setStep(step - 1)}>
+                <button type="button" className="tour-btn is-ghost" onClick={goPrev}>
                   Vorige
                 </button>
               )}
-              <button type="button" className="tour-btn" onClick={() => (last ? onStop() : setStep(step + 1))}>
+              <button type="button" className="tour-btn" onClick={goNext}>
                 {last ? "Afronden" : "Volgende"}
               </button>
             </div>
