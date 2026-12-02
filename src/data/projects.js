@@ -22,7 +22,7 @@ export const recent = [
     kind: "Minor",
     img: aiDatacampus,
     text:
-      "Programmaplan voor een AI Datacampus in de Stadiondriehoek, opgesteld volgens IPMA ICB4. Gemeente, onderwijs en bedrijfsleven werden daarin samengebracht. Ik maakte er een interactieve presentatie voor, met een werkende demo van het campusplatform.",
+      "Hoe maak je van een stil stuk Rotterdam-Zuid een plek waar onderwijs en bedrijven elke dag samen aan AI werken? Met mijn team schreef ik er een programmaplan voor, volgens IPMA ICB4, met gemeente, onderwijs en bedrijfsleven aan tafel. Ik maakte de presentatie: interactief, met een werkende demo van het campusplatform.",
     links: [{ type: "presentatie", href: process.env.PUBLIC_URL + "/ai-datacampus.html" }],
   },
   {
@@ -32,7 +32,7 @@ export const recent = [
     kind: "Schoolproject",
     img: greencycl,
     text:
-      "GreenCycl recyclet medisch polypropyleen tot granulaat. Wij ontwierpen een machine die de handmatige toevoer naar de transportband automatiseert, met zijarmen met zuignappen, een V-mes voor de omsnoeringsbanden en een lineaire actuator, aangestuurd met SFC en ladderlogica. Ik was verantwoordelijk voor de programmering en besturing. Het proof of concept liet zien dat de toevoer met één in plaats van twee operators kan.",
+      "Bij GreenCycl zetten operators medisch kunststofafval nog met de hand op de transportband. Wij ontwierpen een machine die dat overneemt: zijarmen met zuignappen houden de doos open, een V-mes snijdt de omsnoeringsbanden door en een lineaire actuator duwt het materiaal de lijn in. Ik schreef de besturing in SFC en ladderlogica. Het proof of concept liet zien dat het met één operator kan in plaats van twee, met veel minder direct contact met vervuild afval.",
     links: [{ type: "verslag", href: greencyclRapport }],
   },
   {
@@ -42,7 +42,7 @@ export const recent = [
     kind: "Eigen project",
     img: RCauto,
     text:
-      "Een auto die je met je smartphone bestuurt, aangestuurd door een ESP32, met een carrosserie naar de BMW M Hybrid V8. Het idee: Mario Kart naar de echte wereld brengen, inclusief een werkend pitsysteem.",
+      "Mario Kart, maar dan echt. Dat was het idee achter deze auto: je bestuurt hem met je smartphone via een ESP32, en er hoort een werkend pitsysteem bij. De carrosserie is gemodelleerd naar de BMW M Hybrid V8. Draai hem hieronder zelf rond in 3D.",
     model: process.env.PUBLIC_URL + "/models/bmw-v8-hybrid.glb",
     links: [],
   },
@@ -56,7 +56,7 @@ export const older = [
     kind: "Eigen project",
     img: Simrig,
     text:
-      "Zelf ontwikkelde website met een configurator voor racesimulators, gebouwd met React.js en Node.js.",
+      "Een website waarop je je eigen racesimulator samenstelt. De configurator bouwde ik helemaal zelf, met React.js en Node.js.",
     links: [
       { type: "code", href: "https://github.com/Rickfortuin/Simrig" },
       { type: "website", href: "https://simrig.vercel.app/" },
@@ -69,7 +69,7 @@ export const older = [
     kind: "Schoolproject",
     img: abs,
     text:
-      "Robotprogrammering, aansluitschema's en PLC-besturingen, toegepast in één geïntegreerd systeem: het berekenen en automatiseren van een basculebrug.",
+      "Hoe laat je een basculebrug veilig open en dicht gaan? In dit vak bracht ik robotprogrammering, aansluitschema's en PLC-besturing samen in één werkend systeem. In de film zie je het resultaat.",
     links: [{ type: "film", href: "https://youtu.be/FXvLa_f0A_g" }],
   },
   {
@@ -79,7 +79,7 @@ export const older = [
     kind: "Schoolproject",
     img: Mech2,
     text:
-      "Prototype van een sorteermachine die stekpotten op grootte sorteert. De luchtcilinder mocht niet radiaal belast worden en de positie niet op tijd of stappen bepalen. Aangestuurd door een Raspberry Pico met MicroPython.",
+      "Een machine die stekpotten op grootte sorteert, met een lastige eis: de luchtcilinder mocht niet radiaal belast worden en zijn positie niet uit tijd of stappen halen. We losten het op met een Raspberry Pico en MicroPython.",
     links: [
       { type: "code", href: "https://github.com/Rickfortuin/Project-Mechatronica-en-Construcite" },
       { type: "verslag", href: Ontwerprapport },
@@ -93,7 +93,7 @@ export const older = [
     kind: "Schoolproject",
     img: heftafel,
     text:
-      "Een heftafel voor motorfietsen voor een fictieve klant, inclusief berekeningen op mechanische belasting. Ik was projectleider en leidde de groep naar een 8.",
+      "Mijn eerste echte project, en meteen als projectleider. We ontwierpen een heftafel voor motorfietsen, rekenden hem door op mechanische belasting en tekenden hem volledig uit. De groep sloot af met een 8.",
     links: [
       { type: "verslag", href: Eindrapport },
       { type: "tekeningen", href: TekeningenHeftafel },
@@ -106,7 +106,7 @@ export const older = [
     kind: "Schoolproject",
     img: ProjectMechatronica,
     text:
-      "De eerste machinebouw van de opleiding: een machine die een zonnepaneel reinigt zonder vloeistof of handwerk. Geprogrammeerd in Python op een Metro M0.",
+      "Mijn allereerste machine: een apparaat dat een zonnepaneel schoonmaakt, zonder water en zonder dat er iemand aan te pas komt. Geprogrammeerd in Python op een Metro M0.",
     links: [{ type: "verslag", href: projectMechatronica }],
   },
 ];

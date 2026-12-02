@@ -17,9 +17,9 @@ function About() {
         <p className="eyebrow">Over mij</p>
         <h1 className="page-title">Werktuigbouwkundige met een voorliefde voor besturing</h1>
         <p className="lead">
-          Ik ben Rick Fortuin uit Spijkenisse. Ik zit in het vierde jaar van de hbo-opleiding Werktuigbouwkunde aan de Hogeschool
-          Rotterdam, met als specialisatie industriële automatisering. In mijn vrije tijd leer ik graag nieuwe vaardigheden en werk
-          ik aan projecten die ik interessant vind.
+          Ik ben Rick uit Spijkenisse, vierdejaars werktuigbouwkunde aan de Hogeschool Rotterdam met als specialisatie
+          industriële automatisering. Het mooiste moment vind ik als iets dat ik heb berekend en getekend ook echt gaat bewegen.
+          En als ik iets nieuws tegenkom, wil ik het zelf proberen.
         </p>
       </header>
 

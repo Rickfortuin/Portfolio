@@ -32,8 +32,8 @@ function Home() {
               <span className="hn">Fortuin</span>
             </h1>
             <p className="hero-sub">
-              Werktuigbouwkundige in opleiding, gespecialiseerd in industriële automatisering. Ik koppel mechanica aan
-              besturing: van constructie en sterkteberekening tot robot, PLC en data.
+              Ik ben werktuigbouwkundige in opleiding en mijn werk zit precies op de grens van mechanica en besturing. Eerst
+              reken ik een constructie door, daarna laat ik hem bewegen: met een robot, een PLC en de data die eruit komt.
             </p>
             <div className="hero-actions">
               <button type="button" className="btn-tour" onClick={openChooser}>
@@ -58,16 +58,17 @@ function Home() {
           <p className="eyebrow">Over mij</p>
           <h2 className="section-title">Van de Formule 1 naar de fabrieksvloer</h2>
           <p>
-            Mijn liefde voor werktuigbouwkunde begon als kind, kijkend naar de Formule 1 en de 24 uur van Le Mans. Sindsdien
-            wil ik weten hoe machines werken, en hoe je ze slimmer laat werken.
+            Het begon voor de tv. Als kind keek ik naar de Formule 1 en de 24 uur van Le Mans, en vooral wilde ik weten wat er
+            onder die carrosserie gebeurde. Die nieuwsgierigheid is nooit weggegaan. Alleen de machines zijn groter geworden.
           </p>
           <p>
-            Bij Van Rennes Industrial Automation liep ik stage en werk ik nu parttime. Daar koppel ik een robot aan een PLC,
-            bouw ik calculatietools in VBA en Python en gebruik ik data-analyse om technische systemen inzichtelijk te maken.
+            Bij Van Rennes Industrial Automation kwam ik binnen als stagiair, en ik ben gebleven. Ik koppel er een robot aan een
+            PLC, bouw calculatietools in VBA en Python en duik in data om te snappen wat een installatie echt doet, van het
+            elektriciteitsnet tot een containerbatterij.
           </p>
           <p>
-            Ik werk graag projectmatig, maak en geef graag presentaties en verdiep me in mijn vrije tijd in machine learning en
-            kunstmatige intelligentie.
+            Naast de techniek houd ik van alles eromheen: een plan structureren, mensen meekrijgen en het verhaal helder
+            presenteren. En in mijn vrije tijd zit ik vaak in de wereld van machine learning en AI.
           </p>
           <Link to="/about" className="textlink">
             Meer over mijn ervaring →
@@ -101,7 +102,7 @@ function Home() {
         <div className="wrap contact-inner">
           <div>
             <h2 className="section-title">Contact</h2>
-            <p>Een afstudeeropdracht, vraag of idee? Stuur me gerust een bericht.</p>
+            <p>Zoek je een werktuigbouwkundige die ook de besturing snapt, of heb je gewoon een vraag? Stuur me een bericht.</p>
           </div>
           <ul className="contact-links">
             <li>

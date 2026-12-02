@@ -9,7 +9,8 @@ function Projects() {
         <p className="eyebrow">Projecten</p>
         <h1 className="page-title">Wat ik heb gebouwd, berekend en geprogrammeerd</h1>
         <p className="lead">
-          School- en eigen projecten uit mijn opleiding werktuigbouwkunde aan de Hogeschool Rotterdam, van nieuw naar oud.
+          Van een heftafel in jaar 1 tot een programmaplan in jaar 4. Hier zie je project voor project wat ik heb gemaakt, en
+          hoe ik daarin ben gegroeid.
         </p>
       </header>
 
