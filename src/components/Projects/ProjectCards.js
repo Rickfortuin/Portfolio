@@ -2,7 +2,7 @@ import React from "react";
 import Card from "react-bootstrap/Card";
 import Button from "react-bootstrap/Button";
 import { CgWebsite } from "react-icons/cg";
-import { BsGithub, BsYoutube,BsFillPencilFill} from "react-icons/bs";
+import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel } from "react-icons/bs";
 
 function ProjectCards(props) {
   return (
@@ -44,6 +44,13 @@ function ProjectCards(props) {
           </Button>
         )}  
       
+      {props.presentation && (
+          <Button variant="primary" href={props.presentation} target="_blank">
+          <BsEasel /> &nbsp;
+          {"Presentatie"}
+          </Button>
+        )}
+
       {props.drawing && (
           <Button variant="primary" href={props.drawing} target="_blank">
           <BsFillPencilFill/> &nbsp;

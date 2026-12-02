@@ -45,6 +45,7 @@ function Projects() {
               isBlog={false}
               title="Programmaplan AI Datacampus Rotterdam (minor)"
               description="Binnen de minor Programma- en projectmanagement schreven we een programmaplan voor een AI Datacampus in de Stadiondriehoek, volgens IPMA ICB4. Gemeente, onderwijs en bedrijfsleven werden daarin samengebracht. Ik maakte er een interactieve presentatie voor, met een werkende demo van het campusplatform."
+              presentation={process.env.PUBLIC_URL + "/ai-datacampus.html"}
             />
           </Col>
           <Col md={4} className="project-card">
