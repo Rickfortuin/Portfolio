@@ -15,7 +15,7 @@ let modelViewerLaden = null;
 const laadModelViewer = () => (modelViewerLaden = modelViewerLaden || import("@google/model-viewer"));
 
 /* Wat er onder de muis verschijnt: de Helios-animatie, een ingesloten pagina of het 3D-model. */
-function LivePreview({ hover, model, orbit, title, onReady }) {
+function LivePreview({ hover, model, orbit, zoom, title, onReady }) {
   const ref = useRef(null);
   const [mv, setMv] = useState(false);
 
@@ -44,8 +44,9 @@ function LivePreview({ hover, model, orbit, title, onReady }) {
         auto-rotate-delay="0"
         rotation-per-second="40deg"
         interaction-prompt="none"
-        camera-orbit={orbit || "-40deg 72deg auto"}
-        field-of-view="17deg"
+        camera-orbit={(orbit || "-40deg 72deg auto").replace(/auto$/, zoom || "82%")}
+        min-camera-orbit="auto auto 5%"
+        field-of-view="24deg"
         shadow-intensity="1"
         exposure="1.1"
         environment-image="neutral"
@@ -58,7 +59,7 @@ function LivePreview({ hover, model, orbit, title, onReady }) {
 }
 
 function ProjectCard({ project, compact }) {
-  const { id, title, tagline, year, kind, img, logo, text, links, model, orbit, featured, hover } = project;
+  const { id, title, tagline, year, kind, img, logo, text, links, model, orbit, zoom, featured, hover } = project;
   const [show3d, setShow3d] = useState(false);
   const [ready, setReady] = useState(false);
   const [hot, setHot] = useState(false);
@@ -134,7 +135,7 @@ function ProjectCard({ project, compact }) {
             )}
             {hover && (
               <div className="pcard-live" aria-hidden="true">
-                {mounted && <LivePreview hover={hover} model={model} orbit={orbit} title={title} onReady={onReady} />}
+                {mounted && <LivePreview hover={hover} model={model} orbit={orbit} zoom={zoom} title={title} onReady={onReady} />}
               </div>
             )}
             {hover && (
