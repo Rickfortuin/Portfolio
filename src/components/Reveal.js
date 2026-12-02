@@ -1,10 +1,8 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 
 // Laat elementen met .reveal rustig in beeld schuiven zodra ze zichtbaar worden.
+// Eén observer voor de hele site: zo blijven ook elementen van een nieuwe pagina werken.
 function Reveal() {
-  const { pathname } = useLocation();
-
   useEffect(() => {
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-in"));
@@ -34,7 +32,7 @@ function Reveal() {
       io.disconnect();
       mo.disconnect();
     };
-  }, [pathname]);
+  }, []);
 
   return null;
 }
