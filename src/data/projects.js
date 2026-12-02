@@ -3,9 +3,9 @@ import ProjectMechatronica from "../Assets/Projects/ProjectMechatronica.png";
 import RCauto from "../Assets/Projects/RCauto.png";
 import heftafel from "../Assets/Projects/Heftafel.png";
 import Simrig from "../Assets/Projects/Simrig.png";
-import abs from "../Assets/Projects/ABS.png";
 import greencycl from "../Assets/Projects/GreenCycl.jpg";
 import aiDatacampus from "../Assets/Projects/AIDatacampus.jpg";
+import ipmaD from "../Assets/Projects/IpmaD.jpg";
 import Eindrapport from "../Assets/Eindrapport.pdf";
 import TekeningenHeftafel from "../Assets/HeftafelTekeningen.pdf";
 import Ontwerprapport from "../Assets/Ontwerprapport-5.pdf";
@@ -38,6 +38,16 @@ export const recent = [
     text:
       "Hoe maak je van een stil stuk Rotterdam-Zuid een plek waar onderwijs en bedrijven elke dag samen aan AI werken? Met mijn team schreef ik er een programmaplan voor, volgens IPMA ICB4, met gemeente, onderwijs en bedrijfsleven aan tafel. Ik maakte de presentatie: interactief, met een werkende demo van het campusplatform.",
     links: [{ type: "presentatie", href: process.env.PUBLIC_URL + "/ai-datacampus.html" }],
+  },
+  {
+    id: "p-ipma-d",
+    title: "IPMA-D leersite",
+    year: "Jaar 4",
+    kind: "Eigen project",
+    img: ipmaD,
+    text:
+      "Voor mijn IPMA-D-examen bouwde ik mijn eigen leersite. Mijn samenvatting werd 370 begrippen als kaarten met spaced repetition: wat ik goed heb komt later terug, wat ik fout heb vandaag nog een keer. Daarnaast 181 oefenvragen en een proeftoets, met voortgang per competentiegebied: Practice, People en Perspective.",
+    links: [],
   },
   {
     id: "p-greencycl",
@@ -80,16 +90,6 @@ export const older = [
       { type: "code", href: "https://github.com/Rickfortuin/Simrig" },
       { type: "website", href: "https://simrig.vercel.app/" },
     ],
-  },
-  {
-    id: "p-aandrijfsystemen",
-    title: "Aandrijfsystemen (besturingen en samenhang)",
-    year: "Jaar 2",
-    kind: "Schoolproject",
-    img: abs,
-    text:
-      "Hoe laat je een basculebrug veilig open en dicht gaan? In dit vak bracht ik robotprogrammering, aansluitschema's en PLC-besturing samen in één werkend systeem. In de film zie je het resultaat.",
-    links: [{ type: "film", href: "https://youtu.be/FXvLa_f0A_g" }],
   },
   {
     id: "p-sorteermachine",

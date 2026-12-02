@@ -508,7 +508,8 @@ mark.tour-hl.is-on { background-size: 100% 100%; }
 .tour-skip { white-space: nowrap; }
 .pgrid--recent { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
 .pcard-tagline { font: 500 13px/1.4 var(--mono); color: var(--yr, var(--blue)); margin: -2px 0 10px; }
-.pgrid--recent { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pgrid--recent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pgrid--recent .pcard:not(.pcard--featured) .pcard-img { aspect-ratio: 16 / 9; }
 .pcard--featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
 .pcard--featured .pcard-img { aspect-ratio: auto; min-height: 340px; border-bottom: 0; border-right: 1px solid var(--rule); }
 .pcard--featured .pcard-body { padding: 26px 30px; justify-content: center; }
