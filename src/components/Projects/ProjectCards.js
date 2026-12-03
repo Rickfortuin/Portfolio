@@ -61,7 +61,7 @@ function LivePreview({ hover, model, orbit, zoom, title, onReady }) {
 }
 
 function ProjectCard({ project, compact }) {
-  const { id, title, tagline, year, kind, img, logo, text, links, model, orbit, zoom, featured, hover } = project;
+  const { id, title, tagline, year, kind, img, logo, logoText, text, links, model, orbit, zoom, featured, hover } = project;
   const [show3d, setShow3d] = useState(false);
   const [ready, setReady] = useState(false);
   const [hot, setHot] = useState(false);
@@ -148,7 +148,7 @@ function ProjectCard({ project, compact }) {
             {logo ? (
               <div className="pcard-logo">
                 <img src={logo} alt={title + " logo"} />
-                <span>{title}</span>
+                <span>{logoText || title}</span>
               </div>
             ) : (
               <img src={img} alt="" loading="lazy" />

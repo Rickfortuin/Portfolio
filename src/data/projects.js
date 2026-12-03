@@ -21,14 +21,15 @@ export const recent = [
     id: "p-helios",
     featured: true,
     hover: "helios",
-    title: "Helios",
+    title: "Project Helios (Cernis)",
+    logoText: "Helios",
     tagline: "Van camerabeeld naar beslissing aan de productielijn",
     year: "Jaar 4",
     kind: "Eigen product",
     logo: process.env.PUBLIC_URL + "/helios/helios-logo.svg",
     text:
       "Machine learning ontwikkelt zich razendsnel. Er is meer kennis beschikbaar dan ooit, maar nog weinig systemen die echt deterministisch werken, en dat is precies wat een productielijn vraagt. Voor dat gat heb ik zelf software ontwikkeld: Helios. Het vormt de brug tussen de PLC en de camera, met de nieuwste ontwikkelingen in machine learning. De kern is geschreven in Rust, voor snelheid en robuustheid.",
-    links: [],
+    links: [{ type: "website", href: "https://cernis-omega.vercel.app" }],
   },
   {
     id: "p-ai-datacampus",
