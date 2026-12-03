@@ -391,7 +391,18 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
 
   return (
     <div className={"tour is-" + tour.color}>
-      <div className="tour-shield" onClick={onStop} />
+      {rect && !rect.missing ? (
+        // vier vlakken rond het uitgelichte deel: daarbuiten klikken stopt de rondleiding,
+        // het uitgelichte deel zelf blijft bruikbaar (zoals een 3D-model draaien)
+        <>
+          <div className="tour-shield" style={{ bottom: "auto", height: Math.max(0, rect.top) }} onClick={onStop} />
+          <div className="tour-shield" style={{ top: rect.top + rect.height }} onClick={onStop} />
+          <div className="tour-shield" style={{ top: rect.top, height: rect.height, right: "auto", width: Math.max(0, rect.left) }} onClick={onStop} />
+          <div className="tour-shield" style={{ top: rect.top, height: rect.height, left: rect.left + rect.width }} onClick={onStop} />
+        </>
+      ) : (
+        <div className="tour-shield" onClick={onStop} />
+      )}
       {flash > 0 && <div key={flash} className="tour-flash" aria-hidden="true" />}
       {rect && !rect.missing && <div className="tour-spot" style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height }} />}
       {line && (
