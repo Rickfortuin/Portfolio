@@ -7,6 +7,7 @@ import greencycl from "../Assets/Projects/GreenCycl.jpg";
 import aiDatacampus from "../Assets/Projects/AIDatacampus.jpg";
 import ipmaD from "../Assets/Projects/IpmaD.jpg";
 import robotcel from "../Assets/Projects/Robotcel.jpg";
+import posterGreencycl from "../Assets/Poster_GreenCycl.pdf";
 import Eindrapport from "../Assets/Eindrapport.pdf";
 import TekeningenHeftafel from "../Assets/HeftafelTekeningen.pdf";
 import Ontwerprapport from "../Assets/Ontwerprapport-5.pdf";
@@ -74,7 +75,10 @@ export const recent = [
     img: greencycl,
     text:
       "Bij GreenCycl zetten operators medisch kunststofafval nog met de hand op de transportband. Wij ontwierpen een machine die dat overneemt: zijarmen met zuignappen houden de doos open, een V-mes snijdt de omsnoeringsbanden door en een lineaire actuator duwt het materiaal de lijn in. Ik schreef de besturing in SFC en ladderlogica. Het proof of concept liet zien dat het met één operator kan in plaats van twee, met veel minder direct contact met vervuild afval.",
-    links: [{ type: "verslag", href: greencyclRapport }],
+    links: [
+      { type: "verslag", href: greencyclRapport },
+      { type: "poster", href: posterGreencycl },
+    ],
     model: process.env.PUBLIC_URL + "/models/greencycl.glb",
     hover: "model",
     zoom: "100%",
