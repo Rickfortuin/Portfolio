@@ -204,7 +204,7 @@ export const TOURS = {
     color: "cyan",
     steps: [
       { route: "/", target: "#hero", title: "Welkom, GoDare", text: "GoDare laat jongeren techniek zelf ontdekken, met workshops en coaches van Lely. Techniek die je ziet bewegen en zelf kunt proberen: zo leer ik zelf ook het liefst, en zo leg ik het graag uit. Ik laat je zien wat ik bedoel." },
-      S.auto("Mario Kart, maar dan echt: een auto die je met je smartphone bestuurt via een ESP32, met een werkend pitsysteem. Het 3D-model draait nu voor je, pak het gerust vast.", { title: "Techniek die je wilt aanraken" }),
+      S.robotcel("Tijdens mijn stage bij Van Rennes ontwierp ik deze robotcel zelf in 3D: een FANUC-robot op een stalen frame als fundering. Het model draait nu voor je, pak het gerust vast. Een robot die je van alle kanten kunt bekijken maakt meer indruk dan een tekening.", { title: "Een echte robot, zelf ontworpen" }),
       S.helios("Mijn eigen software die een camera en machine learning aan een PLC koppelt. Beweeg over het logo: een krat rijdt langs, de camera kijkt en de machine beslist. Zo maak je iets ingewikkelds in een paar seconden zichtbaar.", { title: "Machine learning zichtbaar maken" }),
       S.ipma("Voor mijn IPMA-D-examen bouwde ik een eigen leersite: kaarten die terugkomen op het moment dat je ze bijna vergeet, oefenvragen en zichtbare voortgang. Leren werkt beter als je er zelf mee aan de slag gaat.", { title: "Leren interactief maken" }),
       S.greencycl("Een machine die een zwaar, vies handwerk overneemt. Van een idee op papier tot een werkend proof of concept met zuignappen, een V-mes en een lineaire actuator.", { title: "Van idee tot werkende machine" }),
