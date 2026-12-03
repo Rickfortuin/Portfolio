@@ -20,6 +20,7 @@ const werk = [
       "Twee projecten op het gebied van robotprogrammering en -simulatie.",
       "3D CAD-ontwerp van onderdelen voor de robotopstelling.",
     ],
+    embed: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7498639527956226048?collapsed=1",
   },
   {
     periode: "06/2024 – 08/2024",
@@ -56,7 +57,7 @@ const certificaten = [
   ["IPMA-D", "in voorbereiding"],
 ];
 
-function Item({ periode, titel, plek, punten }) {
+function Item({ periode, titel, plek, punten, embed }) {
   return (
     <div className="xp-item reveal">
       <div className="xp-date">{periode}</div>
@@ -69,6 +70,11 @@ function Item({ periode, titel, plek, punten }) {
               <li key={p}>{p}</li>
             ))}
           </ul>
+        )}
+        {embed && (
+          <div className="xp-embed">
+            <iframe src={embed} title="Post van Van Rennes op LinkedIn over de robotcel" loading="lazy" allowFullScreen />
+          </div>
         )}
       </div>
     </div>

@@ -6,6 +6,7 @@ import Simrig from "../Assets/Projects/Simrig.png";
 import greencycl from "../Assets/Projects/GreenCycl.jpg";
 import aiDatacampus from "../Assets/Projects/AIDatacampus.jpg";
 import ipmaD from "../Assets/Projects/IpmaD.jpg";
+import robotcel from "../Assets/Projects/Robotcel.jpg";
 import Eindrapport from "../Assets/Eindrapport.pdf";
 import TekeningenHeftafel from "../Assets/HeftafelTekeningen.pdf";
 import Ontwerprapport from "../Assets/Ontwerprapport-5.pdf";
@@ -48,6 +49,22 @@ export const recent = [
     text:
       "Voor mijn IPMA-D-examen bouwde ik mijn eigen leersite. Mijn samenvatting werd 370 begrippen als kaarten met spaced repetition: wat ik goed heb komt later terug, wat ik fout heb vandaag nog een keer. Daarnaast 181 oefenvragen en een proeftoets, met voortgang per competentiegebied: Practice, People en Perspective.",
     links: [],
+  },
+  {
+    id: "p-robotcel",
+    title: "Robotcel bij Van Rennes",
+    tagline: "Een robot, een frame, een transportband",
+    year: "Jaar 3",
+    kind: "Stage",
+    featured: true,
+    img: robotcel,
+    text:
+      "Tijdens mijn stage bij Van Rennes Industrial Automation ontwierp ik deze robotcel zelf in 3D: een FANUC M-410iB/300 op een verhoogde voet, met een stalen frame en IPE-balken op stelconplaten als fundering. Daarnaast programmeerde en simuleerde ik robots. Na mijn stage ben ik er gebleven en werk ik verder aan de integratie van een robot met een PLC.",
+    links: [{ type: "linkedin", href: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7498639527956226048/" }],
+    model: process.env.PUBLIC_URL + "/models/robotcel.glb",
+    orbit: "-45deg 62deg auto",
+    hover: "model",
+    zoom: "90%",
   },
   {
     id: "p-greencycl",

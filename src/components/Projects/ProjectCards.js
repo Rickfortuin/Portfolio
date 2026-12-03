@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import HeliosAnim from "./HeliosAnim";
-import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel, BsFileEarmarkText, BsGlobe2, BsBox, BsImage, BsPlayFill } from "react-icons/bs";
+import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel, BsFileEarmarkText, BsGlobe2, BsBox, BsImage, BsPlayFill, BsLinkedin } from "react-icons/bs";
 
 const LINKS = {
   code: { label: "Code", Icon: BsGithub },
@@ -9,6 +9,7 @@ const LINKS = {
   film: { label: "Film", Icon: BsYoutube },
   presentatie: { label: "Presentatie", Icon: BsEasel },
   website: { label: "Website", Icon: BsGlobe2 },
+  linkedin: { label: "Post op LinkedIn", Icon: BsLinkedin },
 };
 
 let modelViewerLaden = null;

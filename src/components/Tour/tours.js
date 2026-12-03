@@ -67,6 +67,15 @@ const S = {
     ],
     ...extra,
   }),
+  robotcel: (text, extra = {}) => ({
+    route: "/project",
+    target: "#p-robotcel",
+    title: "Een robotcel ontworpen",
+    text,
+    action: "open3d",
+    highlight: ["FANUC M-410iB/300"],
+    ...extra,
+  }),
   campus: (text, extra = {}) => ({
     route: "/project",
     target: "#p-ai-datacampus",
@@ -99,6 +108,7 @@ export const TOURS = {
     color: "cyan",
     steps: [
       S.greencycl("Een machine die de toevoer naar een granulaatlijn automatiseert, met zijarmen met zuignappen, een V-mes en een lineaire actuator. Ik programmeerde de besturing in SFC en ladderlogica."),
+      S.robotcel("Tijdens mijn stage ontwierp ik deze robotcel zelf in 3D, met een FANUC-robot op een stalen frame als fundering. Het model draait nu voor je, pak het gerust vast."),
       S.vanRennes("Bij Van Rennes koppel ik een robot aan een PLC, bouw ik calculatietools in VBA en Python, analyseerde ik data van het elektriciteitsnet en diagnosticeerde ik een IoT-PLC van een containerbatterij."),
       S.helios("Mijn eigen software: de brug tussen de PLC en de camera, met de nieuwste ontwikkelingen in machine learning. De kern is geschreven in Rust, voor snelheid en robuustheid. Beweeg over het logo om het in actie te zien."),
       S.auto("Een auto die je met je smartphone bestuurt via een ESP32. Het 3D-model draait nu voor je. Pak het vast om het zelf te draaien."),
@@ -148,6 +158,7 @@ export const TOURS = {
     color: "cyan",
     steps: [
       { route: "/", target: "#hero", title: "Welkom, Batenburg JB Systems", text: "Jullie leveren industriële automatisering voor machinebouw, offshore en procesindustrie. Dat is precies het vak waarin ik me als werktuigbouwkundige heb gespecialiseerd. Ik laat je zien wat ik al heb gedaan." },
+      S.robotcel("Tijdens mijn stage ontwierp ik deze robotcel zelf in 3D, met een FANUC-robot op een stalen frame als fundering. Het model draait nu voor je, pak het gerust vast."),
       S.vanRennes("Bij Van Rennes Industrial Automation koppel ik een robot aan een PLC en diagnosticeerde ik een IoT-PLC van een containerbatterij. Werk dat dicht bij jullie dagelijkse praktijk ligt.", { title: "Robot en PLC in de praktijk" }),
       S.greencycl("Voor GreenCycl schreef ik de besturing van een toevoermachine in SFC en ladderlogica, van concept tot een getest proof of concept.", { title: "Een besturing van begin tot eind" }),
       S.helios("Mijn eigen software die een camera en machine learning aan een PLC koppelt. De kern is geschreven in Rust, voor snelheid en robuustheid. Beweeg over het logo om het in actie te zien.", { title: "Vision aan de PLC" }),
@@ -163,6 +174,7 @@ export const TOURS = {
     color: "orange",
     steps: [
       { route: "/", target: "#hero", title: "Welkom, Valk Welding", text: "Jullie maken robotlassen bereikbaar voor de metaalindustrie. Robotica, besturing en constructie zijn precies de onderdelen waar ik als werktuigbouwkundige mee werk." },
+      S.robotcel("Tijdens mijn stage ontwierp ik deze robotcel zelf in 3D, met een FANUC-robot op een stalen frame als fundering. Het model draait nu voor je, pak het gerust vast."),
       S.vanRennes("Bij Van Rennes koppel ik een robot aan een PLC. Tijdens mijn stage werkte ik aan robotprogrammering en -simulatie, en 3D CAD voor de robotopstelling.", { title: "Robots in de praktijk", highlight: ["robot met een PLC", "robotprogrammering en -simulatie"] }),
       S.heftafel("Een heftafel met een gelast frame van S235 staal, ontworpen om in serie te maken: alleen het frame wordt gelast, de rest wordt gebout.", { title: "Ontwerpen om te lassen", media: HEFTAFEL_MORPH }),
       S.auto("Ook in mijn vrije tijd ontwerp ik in 3D. Het model draait nu voor je, pak het gerust vast."),
