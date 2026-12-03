@@ -460,7 +460,7 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
           )}
           {s.media && (
             <figure className="tour-media">
-              <iframe src={s.media.src} title={s.media.label} loading="lazy" className={s.media.tall ? "is-tall" : undefined} allowFullScreen />
+              <iframe src={s.media.src} title={s.media.label} loading="lazy" className={s.media.tall ? "is-tall" : undefined} style={s.media.ratio ? { aspectRatio: s.media.ratio } : undefined} allowFullScreen />
               <figcaption>{s.media.label}</figcaption>
             </figure>
           )}

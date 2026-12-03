@@ -8,7 +8,7 @@
 
 const P = process.env.PUBLIC_URL || "";
 const HEFTAFEL_MORPH = { src: P + "/heftafel/index.html?embed=1&start=5&auto=1", label: "Fragment uit de eindpresentatie: de morph-overgangen in 3D" };
-const ROBOTCEL_VIDEO = { src: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7498639527956226048?collapsed=1", label: "Video van Van Rennes op LinkedIn", tall: true };
+const ROBOTCEL_VIDEO = { src: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7498639527956226048?compact=1", label: "Video van Van Rennes op LinkedIn", ratio: "504 / 399" };
 const CAMPUS_DEMO = { src: P + "/ai-datacampus.html#21", label: "Werkende demo van het campusplatform" };
 
 const S = {
