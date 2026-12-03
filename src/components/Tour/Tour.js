@@ -451,9 +451,9 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
           {s.stats && (
             <div className="tour-stats">
               {s.stats.map((st) => (
-                <div key={st.label} className="tour-stat">
-                  <CountUp value={st.value} prefix={st.prefix} suffix={st.suffix} />
-                  <span>{st.label}</span>
+                <div key={st.label || st.text} className="tour-stat">
+                  {st.text ? <b className="is-text">{st.text}</b> : <CountUp value={st.value} prefix={st.prefix} suffix={st.suffix} />}
+                  {st.label && <span>{st.label}</span>}
                 </div>
               ))}
             </div>

@@ -555,3 +555,5 @@ mark.tour-hl.is-on { background-size: 100% 100%; }
   font: 600 14px var(--body); color: #fff; background: var(--c); text-decoration: none;
 }
 .tour-link:hover, .tour-link:focus-visible { color: #fff; filter: brightness(1.1); }
+
+.tour-stat b.is-text { font-size: 27px; line-height: 1.1; }
