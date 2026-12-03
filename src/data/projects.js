@@ -48,8 +48,8 @@ export const recent = [
     kind: "Eigen project",
     img: ipmaD,
     text:
-      "Voor mijn IPMA-D-examen bouwde ik mijn eigen leersite. Mijn samenvatting werd 370 begrippen als kaarten met spaced repetition: wat ik goed heb komt later terug, wat ik fout heb vandaag nog een keer. Daarnaast 181 oefenvragen en een proeftoets, met voortgang per competentiegebied: Practice, People en Perspective.",
-    links: [],
+      "Voor het IPMA-D-examen bouwde ik een leersite voor mijn medestudenten en mezelf. Mijn samenvatting werd 370 begrippen als kaarten met spaced repetition: wat ik goed heb komt later terug, wat ik fout heb vandaag nog een keer. Daarnaast 181 oefenvragen en een proeftoets, met voortgang per competentiegebied: Practice, People en Perspective.",
+    links: [{ type: "website", href: "https://ipma-d.vercel.app/" }],
   },
   {
     id: "p-robotcel",

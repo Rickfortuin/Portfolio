@@ -298,6 +298,7 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
         if (cancelled) return;
         measure();
         cleanup = highlight(el, s.highlight);
+        if (s.action === "live") window.dispatchEvent(new CustomEvent("tour-live", { detail: el.id }));
         if (s.action === "open3d") {
           const b = [...el.querySelectorAll("button")].find((x) => x.textContent.includes("3D") && x.getAttribute("aria-pressed") !== "true");
           b && b.click();
@@ -307,6 +308,7 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
     return () => {
       cancelled = true;
       cleanup();
+      if (s.action === "live") window.dispatchEvent(new CustomEvent("tour-live", { detail: null }));
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step, location.pathname]);
@@ -458,9 +460,14 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
           )}
           {s.media && (
             <figure className="tour-media">
-              <iframe src={s.media.src} title={s.media.label} loading="lazy" />
+              <iframe src={s.media.src} title={s.media.label} loading="lazy" className={s.media.tall ? "is-tall" : undefined} allowFullScreen />
               <figcaption>{s.media.label}</figcaption>
             </figure>
+          )}
+          {s.link && (
+            <a className="tour-link" href={s.link.href} target="_blank" rel="noreferrer">
+              {s.link.label} <span aria-hidden="true">↗</span>
+            </a>
           )}
           <div className="tour-actions">
             <div>

@@ -8,6 +8,7 @@
 
 const P = process.env.PUBLIC_URL || "";
 const HEFTAFEL_MORPH = { src: P + "/heftafel/index.html?embed=1&start=5&auto=1", label: "Fragment uit de eindpresentatie: de morph-overgangen in 3D" };
+const ROBOTCEL_VIDEO = { src: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7498639527956226048?collapsed=1", label: "Video van Van Rennes op LinkedIn", tall: true };
 const CAMPUS_DEMO = { src: P + "/ai-datacampus.html#21", label: "Werkende demo van het campusplatform" };
 
 const S = {
@@ -203,13 +204,14 @@ export const TOURS = {
     short: "GoDare",
     color: "cyan",
     steps: [
-      { route: "/", target: "#hero", title: "Welkom, GoDare", text: "GoDare laat jongeren techniek zelf ontdekken, met workshops en coaches van Lely. Techniek die je ziet bewegen en zelf kunt proberen: zo leer ik zelf ook het liefst, en zo leg ik het graag uit. Ik laat je zien wat ik bedoel." },
+      { route: "/", target: "#hero", title: "Welkom, Martin", text: "Fijn dat je kijkt. GoDare laat jongeren techniek zelf ontdekken, met workshops en coaches van Lely. Techniek die je ziet bewegen en zelf kunt proberen: zo leer ik zelf ook het liefst, en zo leg ik het graag uit. In een paar stappen laat ik je zien wat ik bedoel." },
       S.robotcel("Tijdens mijn stage bij Van Rennes ontwierp ik deze robotcel zelf in 3D: een FANUC-robot op een stalen frame als fundering. Het model draait nu voor je, pak het gerust vast. Een robot die je van alle kanten kunt bekijken maakt meer indruk dan een tekening.", { title: "Een echte robot, zelf ontworpen" }),
-      S.helios("Mijn eigen software die een camera en machine learning aan een PLC koppelt. Beweeg over het logo: een krat rijdt langs, de camera kijkt en de machine beslist. Zo maak je iets ingewikkelds in een paar seconden zichtbaar.", { title: "Machine learning zichtbaar maken" }),
-      S.ipma("Voor mijn IPMA-D-examen bouwde ik een eigen leersite: kaarten die terugkomen op het moment dat je ze bijna vergeet, oefenvragen en zichtbare voortgang. Leren werkt beter als je er zelf mee aan de slag gaat.", { title: "Leren interactief maken" }),
-      S.greencycl("Een machine die een zwaar, vies handwerk overneemt. Van een idee op papier tot een werkend proof of concept met zuignappen, een V-mes en een lineaire actuator.", { title: "Van idee tot werkende machine" }),
-      S.heftafel("Ik maak en geef graag presentaties. Voor de heftafel bouwde ik er een met het 3D-model live in beeld, zodat je de constructie ziet draaien in plaats van erover te lezen.", { title: "Laten zien in plaats van vertellen", media: HEFTAFEL_MORPH }),
-      S.campus("Voor de AI Datacampus maakte ik een interactieve presentatie met een werkende demo. Hieronder zie je die demo.", { title: "Enthousiasmeren met een demo" }),
+      { route: "/project", target: "#p-robotcel", title: "De robotcel in het echt", text: "En zo ziet hij er in het echt uit. Van Rennes deelde deze video van de werkende cel op LinkedIn.", media: ROBOTCEL_VIDEO },
+      S.helios("Mijn eigen software die een camera en machine learning aan een PLC koppelt. Kijk naar de animatie: een krat rijdt langs, de camera kijkt en de machine beslist. Zo maak je iets ingewikkelds in een paar seconden zichtbaar.", { title: "Machine learning zichtbaar maken", action: "live" }),
+      S.ipma("Voor het IPMA-D-examen bouwde ik een leersite voor mijn medestudenten: kaarten die terugkomen op het moment dat je ze bijna vergeet, oefenvragen en zichtbare voortgang. Leren werkt beter als je er zelf mee aan de slag gaat. Probeer hem gerust.", { title: "Leren interactief maken", link: { href: "https://ipma-d.vercel.app/", label: "Open de IPMA-D leersite" } }),
+      S.greencycl("Een machine die een zwaar, vies handwerk overneemt. Van een idee op papier tot een werkend proof of concept met zuignappen, een V-mes en een lineaire actuator. Het 3D-model draait nu voor je, pak het gerust vast.", { title: "Van idee tot werkende machine", action: "open3d" }),
+      S.heftafel("Ik maak en geef graag presentaties. Voor de heftafel bouwde ik er een met het 3D-model live in beeld, zodat je de constructie ziet draaien in plaats van erover te lezen.", { title: "Laten zien in plaats van vertellen", media: HEFTAFEL_MORPH, action: "live" }),
+      S.campus("Voor de AI Datacampus maakte ik een interactieve presentatie met een werkende demo van het campusplatform. Open de demo hieronder en klik zelf rond.", { title: "Enthousiasmeren met een demo", media: undefined, action: "live", link: { href: P + "/ai-datacampus.html#21", label: "Open de werkende demo" } }),
     ],
   },
 };

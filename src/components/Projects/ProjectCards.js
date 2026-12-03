@@ -68,6 +68,7 @@ function ProjectCard({ project, compact }) {
   const [mounted, setMounted] = useState(false);
   const [live, setLive] = useState(false);
   const leaveTimer = useRef(null);
+  const doorTour = useRef(false);
 
   const toggle3d = () => {
     if (!show3d && !ready) laadModelViewer().then(() => setReady(true));
@@ -90,6 +91,23 @@ function ProjectCard({ project, compact }) {
     }, 450);
   };
   useEffect(() => () => clearTimeout(leaveTimer.current), []);
+
+  // de rondleiding kan de animatie of het draaiende model zelf aanzetten
+  useEffect(() => {
+    if (!hover) return undefined;
+    const opTour = (e) => {
+      if (e.detail === id) {
+        doorTour.current = true;
+        aan();
+      } else if (doorTour.current) {
+        doorTour.current = false;
+        uit();
+      }
+    };
+    window.addEventListener("tour-live", opTour);
+    return () => window.removeEventListener("tour-live", opTour);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hover, id]);
   const onReady = React.useCallback(() => setLive(true), []);
 
   // aanraakschermen hebben geen hover: tikken op het beeld zet de animatie aan of uit
@@ -104,7 +122,7 @@ function ProjectCard({ project, compact }) {
       className={"pcard reveal" + (compact ? " pcard--compact" : "") + (featured ? " pcard--featured" : "")}
       data-year={year}
       onMouseEnter={aan}
-      onMouseLeave={uit}
+      onMouseLeave={() => !doorTour.current && uit()}
     >
       <div className={"pcard-img" + (logo ? " pcard-img--logo" : "") + (hover ? " has-live" : "") + (hot && live ? " is-live" : "")} onPointerUp={tik}>
         {show3d ? (
