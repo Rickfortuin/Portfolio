@@ -111,7 +111,7 @@ export const TOURS = {
       { route: "/", target: "#recent", title: "Recente projecten", text: "Mijn nieuwste projecten: Helios, mijn eigen software voor machine learning aan de PLC, een programmaplan uit de minor, een leersite voor IPMA-D, een toevoermachine voor GreenCycl en mijn afstandbestuurbare auto.", en: { title: "Recent projects", text: "My latest projects: Helios, my own software for machine learning at the PLC, a programme plan from my minor, a study site for IPMA-D, a feeding machine for GreenCycl and my remote-controlled car." } },
       { route: "/about", target: "#werkervaring", title: "Werkervaring", text: "Bij Van Rennes Industrial Automation liep ik stage en werk ik nu parttime.", highlight: ["Van Rennes Industrial Automation"], en: { title: "Work experience", text: "I did my internship at Van Rennes Industrial Automation and now work there part-time." } },
       { route: "/about", target: "#vaardigheden", title: "Vaardigheden", text: "Van CAD en sterkteberekeningen tot PLC's, Python en projectmatig werken.", en: { title: "Skills", text: "From CAD and strength calculations to PLCs, Python and project-based working." } },
-      { route: "/resume", target: "#cv", title: "Mijn cv", text: "Hier kun je mijn cv bekijken en als pdf downloaden.", en: { title: "My CV", text: "Here you can view my CV and download it as a PDF. The CV itself is in Dutch." } },
+      { route: "/resume", target: "#cv", title: "Mijn cv", text: "Hier kun je mijn cv bekijken en als pdf downloaden.", en: { title: "My CV", text: "Here you can view my CV and download it as a PDF." } },
     ],
   },
   technisch: {

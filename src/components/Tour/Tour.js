@@ -2,7 +2,8 @@ import React, { createContext, useCallback, useContext, useEffect, useLayoutEffe
 import { useLocation, useNavigate } from "react-router-dom";
 import { TOURS } from "./tours";
 import { useLang, inLang } from "../../i18n";
-import cv from "../../Assets/CV Rick Fortuin-2026.pdf";
+import cvNl from "../../Assets/CV Rick Fortuin-2026.pdf";
+import cvEn from "../../Assets/CV Rick Fortuin-2026 EN.pdf";
 
 const TourContext = createContext(null);
 export const useTour = () => useContext(TourContext);
@@ -23,7 +24,7 @@ const UI = {
   en: {
     stop: "Stop", play: "▶ Play", pause: "❚❚ Pause", prev: "Back", next: "Next", done: "Finish", stepOf: "Step",
     endEyebrow: "End of the tour", thanks: "Thank you for watching", seeking: "From February to July 2027 I am looking for a graduation internship.",
-    wouldLike: (c) => ` I would love to do it at ${c}.`, meet: " Let's get acquainted.", cv: "Download my CV (Dutch)",
+    wouldLike: (c) => ` I would love to do it at ${c}.`, meet: " Let's get acquainted.", cv: "Download my CV",
     other: "Choose another tour", again: "Watch again", close: "Close", language: "Language",
     chooserEyebrow: "Tour", chooserTitle: "What would you like to know more about?", resume: (n, a, b) => `Continue the ${n.toLowerCase()} · step ${a} of ${b} →`,
     meta: (n) => `${n} steps · ±1 minute`,
@@ -266,7 +267,7 @@ function EndCard({ tour, lang, onClose, onOther, onRestart }) {
           </p>
         </div>
         <div className="endcard-actions">
-          <a className="btn-solid" href={cv} target="_blank" rel="noreferrer">
+          <a className="btn-solid" href={lang === "en" ? cvEn : cvNl} target="_blank" rel="noreferrer">
             {t.cv}
           </a>
           <a className="end-link" href="mailto:rick.j.fortuin@gmail.com">

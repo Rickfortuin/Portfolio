@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { AiFillGithub, AiOutlineMail } from "react-icons/ai";
 import { FaLinkedinIn } from "react-icons/fa";
 import photo from "../../Assets/rick.jpg";
-import cv from "../../Assets/CV Rick Fortuin-2026.pdf";
+import cvNl from "../../Assets/CV Rick Fortuin-2026.pdf";
+import cvEn from "../../Assets/CV Rick Fortuin-2026 EN.pdf";
 import ProjectCard from "../Projects/ProjectCards";
 import { recent } from "../../data/projects";
 import { useTour } from "../Tour/Tour";
@@ -55,6 +56,7 @@ function Home() {
   const { openChooser } = useTour();
   const { lang } = useLang();
   const L = T[lang];
+  const cv = lang === "en" ? cvEn : cvNl;
   return (
     <main>
       <section className="hero" id="hero">
