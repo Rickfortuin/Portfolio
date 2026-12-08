@@ -569,3 +569,27 @@ mark.tour-hl.is-on { background-size: 100% 100%; }
 .tour-link:hover, .tour-link:focus-visible { color: #fff; filter: brightness(1.1); }
 
 .tour-stat b.is-text { font-size: 27px; line-height: 1.1; }
+
+/* Rondleiding op een staande telefoon */
+.tour-card.is-docked.has-media { width: auto; }
+@media (max-width: 720px) {
+  .tour-card.is-docked {
+    left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 14px 16px 12px; max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .tour-card.is-docked .tour-title { font-size: 20px; }
+  .tour-card.is-docked .tour-text { font-size: 15px; line-height: 1.45; margin-bottom: 12px; }
+  .tour-card.is-docked .tour-dots { gap: 2px; margin: 6px 0 8px; }
+  .tour-card.is-docked .tour-stats { gap: 6px 18px; margin-bottom: 10px; }
+  .tour-card.is-docked .tour-stat b { font-size: 28px; }
+  .tour-card.is-docked .tour-media { margin-bottom: 10px; }
+  .tour-card.is-docked .tour-media iframe { max-height: 30vh; }
+  .tour-card.is-docked .tour-media figcaption { font-size: 11px; }
+  .tour-card.is-docked .tour-actions { flex-wrap: wrap; row-gap: 6px; }
+  .tour-card.is-docked .tour-actions > div:first-child { gap: 12px; }
+  .tour-card.is-docked .tour-actions > div:last-child { margin-left: auto; }
+  .tour-card.is-docked .tour-skip { font-size: 13.5px; min-height: 44px; }
+  .tour-card.is-docked .tour-btn { min-height: 44px; padding: 8px 14px; }
+  .endcard-band { padding-left: 20px; padding-right: 20px; }
+  .endcard-actions, .endcard-more { padding-left: 20px; padding-right: 20px; }
+}
