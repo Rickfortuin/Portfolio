@@ -166,6 +166,25 @@ export const TOURS = {
     ],
   },
 
+  // ---------- persoonlijk, via ?tour=... ----------
+  tara: {
+    hidden: true,
+    name: "Rondleiding voor Tara",
+    short: "Tara",
+    color: "cyan",
+    end: { title: "Bedankt voor het kijken, Tara", text: "Leuk dat je even de tijd nam. Vragen of ideeën? Stuur me gerust een berichtje." },
+    steps: [
+      { route: "/", target: "#hero", title: "Hoi Tara", text: "Leuk dat je even kijkt. Dit is mijn portfolio, met de dingen die ik de afgelopen jaren heb ontworpen, gebouwd en geprogrammeerd. Ik neem je in een paar stappen mee langs de leukste." },
+      S.robotcel("Tijdens mijn stage bij Van Rennes ontwierp ik deze robotcel in 3D, met een FANUC-robot op een stalen frame. Het model draait nu voor je. Pak het gerust vast en draai het rond.", { title: "Een robotcel, zelf ontworpen" }),
+      { route: "/project", target: "#p-robotcel", title: "En zo in het echt", text: "Dit is dezelfde robotcel, maar dan echt. Van Rennes zette deze video van de werkende cel op LinkedIn.", media: ROBOTCEL_VIDEO },
+      S.helios("Dit is mijn eigen software. Kijk naar de animatie: een krat rijdt langs, de camera kijkt en de machine beslist. Daar zit machine learning achter, met de kern geschreven in Rust.", { title: "Helios: een machine die kijkt", action: "live" }),
+      S.auto("Een auto die je met je smartphone bestuurt via een ESP32. Ook dit model draait voor je, en je kunt het zelf ronddraaien.", { title: "Mijn afstandbestuurbare auto" }),
+      S.greencycl("Voor GreenCycl ontwierpen we een machine die de toevoer naar een granulaatlijn automatiseert, met zuignappen, een V-mes en een lineaire actuator. Ik schreef de besturing. Het 3D-model draait nu voor je.", { title: "Een machine die het vieze werk doet", action: "open3d" }),
+      S.heftafel("In mijn eerste jaar was ik projectleider van deze heftafel voor motorfietsen. In de eindpresentatie liet ik het 3D-model live bewegen. Dat zie je hieronder.", { title: "Mijn eerste keer projectleider", media: HEFTAFEL_MORPH }),
+      S.ipma("Voor mijn IPMA-D-examen bouwde ik een eigen leersite, met kaarten en oefenvragen. Mijn medestudenten gebruiken hem ook. Probeer hem gerust.", { title: "Zelf een leersite gebouwd", link: { href: "https://ipma-d.vercel.app/", label: "Open de IPMA-D leersite" } }),
+    ],
+  },
+
   // ---------- per bedrijf, via ?tour=... ----------
   haskoning: {
     hidden: true,

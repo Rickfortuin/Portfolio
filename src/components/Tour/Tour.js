@@ -259,12 +259,16 @@ function EndCard({ tour, lang, onClose, onOther, onRestart }) {
       >
         <div className="endcard-band">
           <p className="eyebrow">{t.endEyebrow}</p>
-          <h2 id="end-title">{tour.company ? `${t.thanks}, ${tour.company}` : t.thanks}</h2>
-          <p>
-            {t.seeking}
-            {tour.company ? t.wouldLike(tour.company) : ""}
-            {t.meet}
-          </p>
+          <h2 id="end-title">{tour.end?.title || (tour.company ? `${t.thanks}, ${tour.company}` : t.thanks)}</h2>
+          {tour.end?.text ? (
+            <p>{tour.end.text}</p>
+          ) : (
+            <p>
+              {t.seeking}
+              {tour.company ? t.wouldLike(tour.company) : ""}
+              {t.meet}
+            </p>
+          )}
         </div>
         <div className="endcard-actions">
           <a className="btn-solid" href={lang === "en" ? cvEn : cvNl} target="_blank" rel="noreferrer">
