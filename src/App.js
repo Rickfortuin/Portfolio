@@ -9,12 +9,14 @@ import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-d
 import ScrollToTop from "./components/ScrollToTop";
 import Reveal from "./components/Reveal";
 import { TourProvider } from "./components/Tour/Tour";
+import { LangProvider } from "./i18n";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./style.css";
 
 function App() {
   return (
     <Router>
+      <LangProvider>
       <TourProvider>
       <div className="app">
         <Navbar />
@@ -30,6 +32,7 @@ function App() {
         <Footer />
       </div>
       </TourProvider>
+      </LangProvider>
     </Router>
   );
 }

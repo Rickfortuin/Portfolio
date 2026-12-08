@@ -10,6 +10,13 @@ const P = process.env.PUBLIC_URL || "";
 const HEFTAFEL_MORPH = { src: P + "/heftafel/index.html?embed=1&start=5&auto=1", label: "Fragment uit de eindpresentatie: de morph-overgangen in 3D" };
 const ROBOTCEL_VIDEO = { src: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7498639527956226048?compact=1", label: "Video van Van Rennes op LinkedIn", ratio: "504 / 399" };
 const CAMPUS_DEMO = { src: P + "/ai-datacampus.html#21", label: "Werkende demo van het campusplatform" };
+const HEFTAFEL_MORPH_EN = { ...HEFTAFEL_MORPH, label: "Clip from the final presentation: the 3D model in motion" };
+const ROBOTCEL_VIDEO_EN = { ...ROBOTCEL_VIDEO, label: "Video by Van Rennes on LinkedIn" };
+const CAMPUS_DEMO_EN = { ...CAMPUS_DEMO, label: "Working demo of the campus platform (Dutch)" };
+const HEFTAFEL_STATS_EN = [
+  { value: 450, prefix: "> ", suffix: " kg", label: "load capacity" },
+  { value: 650, label: "units in series" },
+];
 
 const S = {
   greencycl: (text, extra = {}) => ({
@@ -18,6 +25,7 @@ const S = {
     title: "GreenCycl: van concept tot besturing",
     text,
     highlight: ["SFC en ladderlogica", "één operator"],
+    hlEn: ["SFC and ladder logic", "one operator"],
     stats: [{ text: "Van 2 naar 1 operator" }],
     ...extra,
   }),
@@ -27,6 +35,7 @@ const S = {
     title: "Robot, PLC en data in de praktijk",
     text,
     highlight: ["robot met een PLC", "IoT-PLC", "Data-analyse"],
+    hlEn: ["robot with a PLC", "IoT PLC", "Data analysis"],
     ...extra,
   }),
   auto: (text, extra = {}) => ({
@@ -54,6 +63,7 @@ const S = {
     title: "Helios: machine learning aan de PLC",
     text,
     highlight: ["de brug tussen de PLC en de camera", "Rust, voor snelheid en robuustheid"],
+    hlEn: ["the bridge between the PLC and the camera", "Rust, for speed and robustness"],
     ...extra,
   }),
   ipma: (text, extra = {}) => ({
@@ -62,6 +72,7 @@ const S = {
     title: "Zelf een leersite gebouwd",
     text,
     highlight: ["spaced repetition", "Practice, People en Perspective"],
+    hlEn: ["spaced repetition", "Practice, People and Perspective"],
     stats: [
       { value: 370, label: "begrippen als kaarten" },
       { value: 181, label: "oefenvragen" },
@@ -93,13 +104,14 @@ export const TOURS = {
     short: "Algemeen",
     blurb: "Wie ik ben, wat ik doe en wat ik zoek.",
     color: "blue",
+    en: { name: "General tour", short: "General", blurb: "Who I am, what I do and what I am looking for." },
     steps: [
-      { route: "/", target: "#hero", title: "Welkom", text: "Ik ben Rick, vierdejaars student werktuigbouwkunde met als specialisatie industriële automatisering. Van februari tot en met juli 2027 zoek ik een afstudeerstage." },
-      { route: "/", target: "#facts", title: "In het kort", text: "Opleiding, specialisatie, werk, minor en certificaten op een rij." },
-      { route: "/", target: "#recent", title: "Recente projecten", text: "Mijn nieuwste projecten: Helios, mijn eigen software voor machine learning aan de PLC, een programmaplan uit de minor, een leersite voor IPMA-D, een toevoermachine voor GreenCycl en mijn afstandbestuurbare auto." },
-      { route: "/about", target: "#werkervaring", title: "Werkervaring", text: "Bij Van Rennes Industrial Automation liep ik stage en werk ik nu parttime.", highlight: ["Van Rennes Industrial Automation"] },
-      { route: "/about", target: "#vaardigheden", title: "Vaardigheden", text: "Van CAD en sterkteberekeningen tot PLC's, Python en projectmatig werken." },
-      { route: "/resume", target: "#cv", title: "Mijn cv", text: "Hier kun je mijn cv bekijken en als pdf downloaden." },
+      { route: "/", target: "#hero", title: "Welkom", text: "Ik ben Rick, vierdejaars student werktuigbouwkunde met als specialisatie industriële automatisering. Van februari tot en met juli 2027 zoek ik een afstudeerstage.", en: { title: "Welcome", text: "I'm Rick, a fourth-year mechanical engineering student specialising in industrial automation. From February to July 2027 I am looking for a graduation internship." } },
+      { route: "/", target: "#facts", title: "In het kort", text: "Opleiding, specialisatie, werk, minor en certificaten op een rij.", en: { title: "In short", text: "Education, specialisation, work, minor and certificates at a glance." } },
+      { route: "/", target: "#recent", title: "Recente projecten", text: "Mijn nieuwste projecten: Helios, mijn eigen software voor machine learning aan de PLC, een programmaplan uit de minor, een leersite voor IPMA-D, een toevoermachine voor GreenCycl en mijn afstandbestuurbare auto.", en: { title: "Recent projects", text: "My latest projects: Helios, my own software for machine learning at the PLC, a programme plan from my minor, a study site for IPMA-D, a feeding machine for GreenCycl and my remote-controlled car." } },
+      { route: "/about", target: "#werkervaring", title: "Werkervaring", text: "Bij Van Rennes Industrial Automation liep ik stage en werk ik nu parttime.", highlight: ["Van Rennes Industrial Automation"], en: { title: "Work experience", text: "I did my internship at Van Rennes Industrial Automation and now work there part-time." } },
+      { route: "/about", target: "#vaardigheden", title: "Vaardigheden", text: "Van CAD en sterkteberekeningen tot PLC's, Python en projectmatig werken.", en: { title: "Skills", text: "From CAD and strength calculations to PLCs, Python and project-based working." } },
+      { route: "/resume", target: "#cv", title: "Mijn cv", text: "Hier kun je mijn cv bekijken en als pdf downloaden.", en: { title: "My CV", text: "Here you can view my CV and download it as a PDF. The CV itself is in Dutch." } },
     ],
   },
   technisch: {
@@ -107,15 +119,29 @@ export const TOURS = {
     short: "Technisch",
     blurb: "Machines, besturingen, constructies en code.",
     color: "cyan",
+    en: { name: "Technical tour", short: "Technical", blurb: "Machines, control systems, structures and code." },
     steps: [
-      S.greencycl("Een machine die de toevoer naar een granulaatlijn automatiseert, met zijarmen met zuignappen, een V-mes en een lineaire actuator. Ik programmeerde de besturing in SFC en ladderlogica."),
-      S.robotcel("Tijdens mijn stage ontwierp ik deze robotcel zelf in 3D, met een FANUC-robot op een stalen frame als fundering. Het model draait nu voor je, pak het gerust vast."),
-      S.vanRennes("Bij Van Rennes koppel ik een robot aan een PLC, bouw ik calculatietools in VBA en Python, analyseerde ik data van het elektriciteitsnet en diagnosticeerde ik een IoT-PLC van een containerbatterij."),
-      S.helios("Mijn eigen software: de brug tussen de PLC en de camera, met de nieuwste ontwikkelingen in machine learning. De kern is geschreven in Rust, voor snelheid en robuustheid. Beweeg over het logo om het in actie te zien."),
-      S.auto("Een auto die je met je smartphone bestuurt via een ESP32. Het 3D-model draait nu voor je. Pak het vast om het zelf te draaien."),
-      { route: "/project", target: "#p-sorteermachine", title: "Mechatronica", text: "Een sorteermachine op een Raspberry Pico met MicroPython, met ontwerprapport en tekenpakket.", highlight: ["Raspberry Pico en MicroPython"] },
-      S.heftafel("Een heftafel voor motorfietsen, doorgerekend op mechanische belasting en volledig uitgetekend. Hieronder zie je het 3D-model uit de eindpresentatie, live in je browser.", { media: HEFTAFEL_MORPH }),
-      { route: "/about", target: "#vaardigheden", title: "Gereedschap", text: "Inventor, FEM, Siemens PLC's, MATLAB, Python en PyTorch: de tools waarmee ik dit werk doe.", highlight: ["Siemens PLC's", "FEM (FEMAP / NX Nastran)", "Machine learning (PyTorch)"] },
+      S.greencycl("Een machine die de toevoer naar een granulaatlijn automatiseert, met zijarmen met zuignappen, een V-mes en een lineaire actuator. Ik programmeerde de besturing in SFC en ladderlogica.", {
+        en: { title: "GreenCycl: from concept to control", text: "A machine that automates the feed to a granulate line, with side arms with suction cups, a V-knife and a linear actuator. I programmed the control logic in SFC and ladder logic.", stats: [{ text: "From 2 operators to 1" }] },
+      }),
+      S.robotcel("Tijdens mijn stage ontwierp ik deze robotcel zelf in 3D, met een FANUC-robot op een stalen frame als fundering. Het model draait nu voor je, pak het gerust vast.", {
+        en: { title: "Designing a robot cell", text: "During my internship I designed this robot cell myself in 3D, with a FANUC robot on a steel frame as its foundation. The model is rotating for you now, feel free to grab it." },
+      }),
+      S.vanRennes("Bij Van Rennes koppel ik een robot aan een PLC, bouw ik calculatietools in VBA en Python, analyseerde ik data van het elektriciteitsnet en diagnosticeerde ik een IoT-PLC van een containerbatterij.", {
+        en: { title: "Robot, PLC and data in practice", text: "At Van Rennes I integrate a robot with a PLC, build calculation tools in VBA and Python, analysed data from the electricity grid and diagnosed the IoT PLC of a container battery." },
+      }),
+      S.helios("Mijn eigen software: de brug tussen de PLC en de camera, met de nieuwste ontwikkelingen in machine learning. De kern is geschreven in Rust, voor snelheid en robuustheid. Beweeg over het logo om het in actie te zien.", {
+        en: { title: "Helios: machine learning at the PLC", text: "My own software: the bridge between the PLC and the camera, using the latest developments in machine learning. The core is written in Rust, for speed and robustness. Hover over the logo to see it in action." },
+      }),
+      S.auto("Een auto die je met je smartphone bestuurt via een ESP32. Het 3D-model draait nu voor je. Pak het vast om het zelf te draaien.", {
+        en: { title: "ESP32 and 3D design", text: "A car you control with your smartphone via an ESP32. The 3D model is rotating for you now. Grab it to turn it yourself." },
+      }),
+      { route: "/project", target: "#p-sorteermachine", title: "Mechatronica", text: "Een sorteermachine op een Raspberry Pico met MicroPython, met ontwerprapport en tekenpakket.", highlight: ["Raspberry Pico en MicroPython"], hlEn: ["Raspberry Pico and MicroPython"], en: { title: "Mechatronics", text: "A sorting machine on a Raspberry Pico with MicroPython, with a design report and drawing package." } },
+      S.heftafel("Een heftafel voor motorfietsen, doorgerekend op mechanische belasting en volledig uitgetekend. Hieronder zie je het 3D-model uit de eindpresentatie, live in je browser.", {
+        media: HEFTAFEL_MORPH,
+        en: { title: "Structure and strength", text: "A lift table for motorcycles, calculated for mechanical loading and fully drawn. Below you see the 3D model from the final presentation, live in your browser.", media: HEFTAFEL_MORPH_EN, stats: HEFTAFEL_STATS_EN },
+      }),
+      { route: "/about", target: "#vaardigheden", title: "Gereedschap", text: "Inventor, FEM, Siemens PLC's, MATLAB, Python en PyTorch: de tools waarmee ik dit werk doe.", highlight: ["Siemens PLC's", "FEM (FEMAP / NX Nastran)", "Machine learning (PyTorch)"], hlEn: ["Siemens PLCs", "FEM (FEMAP / NX Nastran)", "Machine learning (PyTorch)"], en: { title: "Tools", text: "Inventor, FEM, Siemens PLCs, MATLAB, Python and PyTorch: the tools I use for this work." } },
     ],
   },
   professioneel: {
@@ -123,13 +149,20 @@ export const TOURS = {
     short: "Professioneel",
     blurb: "Leiding geven, samenwerken en presenteren.",
     color: "orange",
+    en: { name: "Professional development", short: "Professional", blurb: "Leading, collaborating and presenting." },
     steps: [
-      { route: "/project", target: "#p-heftafel", title: "Eerste keer projectleider", text: "In jaar 1 was ik projectleider van dit project en leidde ik de groep naar een 8.", highlight: ["projectleider", "8"], stats: [{ value: 8, label: "eindcijfer van de groep" }] },
-      S.vanRennes("Na mijn stage bij Van Rennes ben ik er parttime blijven werken, nu ook met data-analyse en diagnose van installaties.", { title: "Van stagiair naar medewerker" }),
-      { route: "/project", target: "#p-ai-datacampus", title: "Projectmatig werken", text: "In de minor Programma- en projectmanagement schreven we een programmaplan volgens IPMA ICB4, met gemeente, onderwijs en bedrijfsleven als stakeholders.", highlight: ["IPMA ICB4"] },
-      { route: "/project", target: "#p-ai-datacampus", title: "Presenteren", text: "Ik maak en geef graag presentaties. Voor dit plan maakte ik een interactieve presentatie met een werkende demo. Hieronder zie je die demo.", media: CAMPUS_DEMO },
-      S.ipma("Voor IPMA-D leer ik niet alleen uit het boek: ik bouwde er een eigen leersite voor. Mijn samenvatting werd kaarten met spaced repetition en oefenvragen, met voortgang per competentiegebied.", { title: "IPMA-D: leren op mijn eigen manier" }),
-      { route: "/about", target: "#certificaten", title: "Certificaten", text: "VCA VOL, Cambridge First Certificate in English en IPMA-D, waar ik me nu op voorbereid." },
+      { route: "/project", target: "#p-heftafel", title: "Eerste keer projectleider", text: "In jaar 1 was ik projectleider van dit project en leidde ik de groep naar een 8.", highlight: ["projectleider", "8"], hlEn: ["project leader", "8"], stats: [{ value: 8, label: "eindcijfer van de groep" }], en: { title: "Project leader for the first time", text: "In year 1 I was the project leader of this project and led the group to an 8 out of 10.", stats: [{ value: 8, label: "final grade of the group (out of 10)" }] } },
+      S.vanRennes("Na mijn stage bij Van Rennes ben ik er parttime blijven werken, nu ook met data-analyse en diagnose van installaties.", {
+        title: "Van stagiair naar medewerker",
+        en: { title: "From intern to employee", text: "After my internship at Van Rennes I stayed on part-time, now also working on data analysis and diagnosing installations." },
+      }),
+      { route: "/project", target: "#p-ai-datacampus", title: "Projectmatig werken", text: "In de minor Programma- en projectmanagement schreven we een programmaplan volgens IPMA ICB4, met gemeente, onderwijs en bedrijfsleven als stakeholders.", highlight: ["IPMA ICB4"], en: { title: "Working in projects", text: "In the Programme and Project Management minor we wrote a programme plan following IPMA ICB4, with the municipality, education and industry as stakeholders." } },
+      { route: "/project", target: "#p-ai-datacampus", title: "Presenteren", text: "Ik maak en geef graag presentaties. Voor dit plan maakte ik een interactieve presentatie met een werkende demo. Hieronder zie je die demo.", media: CAMPUS_DEMO, en: { title: "Presenting", text: "I enjoy creating and giving presentations. For this plan I made an interactive presentation with a working demo. Below you see that demo.", media: CAMPUS_DEMO_EN } },
+      S.ipma("Voor IPMA-D leer ik niet alleen uit het boek: ik bouwde er een eigen leersite voor. Mijn samenvatting werd kaarten met spaced repetition en oefenvragen, met voortgang per competentiegebied.", {
+        title: "IPMA-D: leren op mijn eigen manier",
+        en: { title: "IPMA-D: learning my own way", text: "For IPMA-D I don't just learn from the book: I built my own study site for it. My summary became cards with spaced repetition and practice questions, with progress per competence area.", stats: [{ value: 370, label: "concepts as cards" }, { value: 181, label: "practice questions" }] },
+      }),
+      { route: "/about", target: "#certificaten", title: "Certificaten", text: "VCA VOL, Cambridge First Certificate in English en IPMA-D, waar ik me nu op voorbereid.", en: { title: "Certificates", text: "VCA VOL (Dutch safety certificate), Cambridge First Certificate in English and IPMA-D, which I am preparing for now." } },
     ],
   },
 
@@ -223,20 +256,17 @@ export const TOURS = {
     en: { name: "Tour for Huisman" },
     steps: [
       {
-        route: "/", target: "#hero", title: "Welkom, Huisman",
-        text: "Fijn dat u kijkt. Huisman ontwerpt en bouwt zwaar hijs- en offshorematerieel, van kranen en lieren tot pipelay- en boorinstallaties, en levert dat compleet op vanuit Schiedam. Daar komen constructie, aandrijving en besturing samen. Dat is precies de combinatie waarin ik mij als werktuigbouwkundige met automatisering heb gespecialiseerd.",
-        en: { title: "Welcome, Huisman", text: "Thank you for taking a look. Huisman designs and builds heavy lifting and offshore equipment, from cranes and winches to pipelay and drilling systems, and delivers it complete from Schiedam. That is where structural design, drives and control systems come together. It is exactly the combination I specialised in as a mechanical engineer with a focus on automation. The site itself is in Dutch, so this tour guides you through it in English." },
+        route: "/", target: "#hero", title: "Welkom, meneer Prizreni",
+        text: "Fijn dat u kijkt. Huisman ontwerpt en bouwt zwaar hijs- en offshorematerieel, van kranen en lieren tot pipelay- en boorinstallaties, en levert dat compleet op vanuit Schiedam. Daar komen constructie, aandrijving en besturing samen. Dat is precies de combinatie waarin ik mij als werktuigbouwkundige met automatisering heb gespecialiseerd. In een paar stappen laat ik zien wat ik al heb gedaan.",
+        en: { title: "Welcome, Stiven", text: "Thank you for taking a look. Huisman designs and builds heavy lifting and offshore equipment, from cranes and winches to pipelay and drilling systems, and delivers it complete from Schiedam. That is where structural design, drives and control systems come together. It is exactly the combination I specialised in as a mechanical engineer with a focus on automation. In a few steps I will show you what I have done so far." },
       },
       S.heftafel("Een heftafel voor motorfietsen, met een gelast frame van S235-staal. Ik rekende hem door op mechanische belasting met een veiligheidsfactor van 1,5 en tekende hem volledig uit, klaar om in serie te maken. Ik was ook projectleider. Hieronder ziet u het 3D-model uit de eindpresentatie.", {
         media: HEFTAFEL_MORPH,
         en: {
           title: "Structure and strength",
           text: "A lift table for motorcycles with a welded frame of S235 steel. I calculated it for mechanical loading with a safety factor of 1.5 and produced the full set of drawings, ready for series production. I was also the project leader. Below you see the 3D model from the final presentation.",
-          media: { ...HEFTAFEL_MORPH, label: "Clip from the final presentation: the 3D model in motion" },
-          stats: [
-            { value: 450, prefix: "> ", suffix: " kg", label: "load capacity" },
-            { value: 650, label: "units in series" },
-          ],
+          media: HEFTAFEL_MORPH_EN,
+          stats: HEFTAFEL_STATS_EN,
         },
       }),
       S.robotcel("Tijdens mijn stage bij Van Rennes ontwierp ik deze robotcel in 3D: een FANUC M-410iB/300 op een verhoogde voet, met een stalen frame en IPE-balken als fundering. Het model draait nu voor u, en u kunt het zelf ronddraaien.", {
@@ -246,7 +276,7 @@ export const TOURS = {
         route: "/project", target: "#p-robotcel", title: "De robotcel in het echt",
         text: "En zo ziet hij er in het echt uit. Van Rennes deelde deze video van de werkende cel op LinkedIn.",
         media: ROBOTCEL_VIDEO,
-        en: { title: "The robot cell in real life", text: "And this is what it looks like in real life. Van Rennes shared this video of the working cell on LinkedIn.", media: { ...ROBOTCEL_VIDEO, label: "Video by Van Rennes on LinkedIn" } },
+        en: { title: "The robot cell in real life", text: "And this is what it looks like in real life. Van Rennes shared this video of the working cell on LinkedIn.", media: ROBOTCEL_VIDEO_EN },
       },
       S.vanRennes("Na mijn stage ben ik bij Van Rennes blijven werken. Ik koppel er een robot aan een PLC, bouw calculatietools in VBA en Python en analyseerde data van het elektriciteitsnet. Ook diagnosticeerde ik een IoT-PLC, waardoor er weer zicht kwam op de technische staat van een containerbatterij.", {
         title: "Besturing en diagnose in de praktijk",
@@ -256,6 +286,7 @@ export const TOURS = {
         route: "/about", target: "#xp-tru-marine", title: "Handen aan maritieme techniek",
         text: "Bij Tru-Marine werkte ik als monteur aan scheepsturbo's: demonteren, reinigen, inspecteren en weer monteren. Zo leerde ik zwaar maritiem materieel ook van binnen kennen.",
         highlight: ["Tru-Marine · Rotterdam", "scheepsturbo’s"],
+        hlEn: ["Tru-Marine · Rotterdam", "ship turbochargers"],
         en: { title: "Hands-on with marine equipment", text: "At Tru-Marine I worked as a mechanic on ship turbochargers: dismantling, cleaning, inspecting and reassembling them. That is how I got to know heavy marine equipment from the inside as well." },
       },
       S.greencycl("Voor GreenCycl ontwierpen we een machine die de toevoer naar een granulaatlijn automatiseert, met zuignappen, een V-mes en een lineaire actuator. Ik schreef de besturing in SFC en ladderlogica, tot een werkend proof of concept. Het 3D-model draait nu voor u.", {

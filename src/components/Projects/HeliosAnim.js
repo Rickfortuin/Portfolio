@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useLang } from "../../i18n";
 
 // Een PLC krijgt een trigger van de sensor, Helios laat de camera kijken en herkent het bierkrat,
 // de uitslag gaat terug naar de PLC. Alles in één SVG, aangestuurd met requestAnimationFrame.
@@ -57,6 +58,7 @@ function Crate({ x }) {
 
 function HeliosAnim() {
   const [t, setT] = useState(0);
+  const en = useLang().lang === "en";
   const ref = useRef(null);
 
   useEffect(() => {
@@ -120,7 +122,7 @@ function HeliosAnim() {
   const conf = Math.round(70 + 28 * box);
 
   return (
-    <svg ref={ref} className="helios-anim" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Animatie: een sensor geeft de PLC een signaal, Helios laat de camera kijken en herkent een bierkrat op de transportband, en de uitslag gaat terug naar de PLC.">
+    <svg ref={ref} className="helios-anim" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={en ? "Animation: a sensor signals the PLC, Helios lets the camera look and recognises a beer crate on the conveyor belt, and the result goes back to the PLC." : "Animatie: een sensor geeft de PLC een signaal, Helios laat de camera kijken en herkent een bierkrat op de transportband, en de uitslag gaat terug naar de PLC."}>
       <defs>
         <pattern id="ha-grid" width="28" height="28" patternUnits="userSpaceOnUse">
           <path d="M28 0H0V28" fill="none" stroke="rgba(47,180,224,.12)" strokeWidth="1" />
@@ -177,7 +179,7 @@ function HeliosAnim() {
           <g transform={`translate(${bx} 172)`}>
             <rect width="150" height="22" rx="3" fill="#7fd18b" />
             <text x="8" y="15.5" fontFamily="IBM Plex Mono, monospace" fontSize="13" fontWeight="600" fill="#0b1f33">
-              bierkrat · {conf}%
+              {en ? "beer crate" : "bierkrat"} · {conf}%
             </text>
           </g>
         </g>
@@ -191,9 +193,9 @@ function HeliosAnim() {
           <circle key={i} cx="27" cy={22 + i * 13} r="3.5" fill={(i === 0 && beam) || (i === 3 && ok) ? (i === 3 ? "#7fd18b" : "#ffb321") : "#24425f"} />
         ))}
         <text x="56" y="32" fontFamily="Archivo, sans-serif" fontSize="18" fontWeight="700" fill="#ffffff">PLC</text>
-        <text x="56" y="50" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#9fc6ea">besturing</text>
+        <text x="56" y="50" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fill="#9fc6ea">{en ? "control" : "besturing"}</text>
         <text x="56" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="600" fill={ok ? "#7fd18b" : beam ? "#ffb321" : "#5d7f9f"}>
-          {ok ? "OK ✓" : beam || p1 > 0 ? "trigger" : "wacht"}
+          {ok ? "OK ✓" : beam || p1 > 0 ? "trigger" : en ? "waiting" : "wacht"}
         </text>
       </g>
 
@@ -212,7 +214,7 @@ function HeliosAnim() {
         </g>
         <text x="66" y="38" fontFamily="Archivo, sans-serif" fontSize="20" fontWeight="800" fill="#ffffff" letterSpacing="1.5">HELIOS</text>
         <text x="66" y="56" fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#9fc6ea">
-          {showBox ? "herkend" : p2 > 0 ? "kijkt…" : "klaar"}
+          {showBox ? (en ? "recognised" : "herkend") : p2 > 0 ? (en ? "looking…" : "kijkt…") : en ? "ready" : "klaar"}
         </text>
       </g>
 

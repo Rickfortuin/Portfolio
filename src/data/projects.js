@@ -19,6 +19,7 @@ import greencyclRapport from "../Assets/Ontwerprapport_GreenCycl.pdf";
 export const recent = [
   {
     id: "p-helios",
+    en: { tagline: "From camera image to decision on the production line", year: "Year 4", kind: "Own product", text: "Machine learning is developing at lightning speed. More knowledge is available than ever, but there are still few systems that work truly deterministically, and that is exactly what a production line demands. To fill that gap I developed my own software: Helios. It forms the bridge between the PLC and the camera, using the latest developments in machine learning. The core is written in Rust, for speed and robustness." },
     featured: true,
     hover: "helios",
     title: "Project Helios (Cernis)",
@@ -33,6 +34,7 @@ export const recent = [
   },
   {
     id: "p-ai-datacampus",
+    en: { title: "Programme plan AI Datacampus Rotterdam", year: "Year 4", kind: "Minor", text: "How do you turn a quiet part of Rotterdam-Zuid into a place where education and businesses work together on AI every day? With my team I wrote a programme plan for it, following IPMA ICB4, with the municipality, education and industry at the table. I made the presentation: interactive, with a working demo of the campus platform." },
     title: "Programmaplan AI Datacampus Rotterdam",
     year: "Jaar 4",
     kind: "Minor",
@@ -44,6 +46,7 @@ export const recent = [
   },
   {
     id: "p-ipma-d",
+    en: { title: "IPMA-D study site", year: "Year 4", kind: "Own project", text: "For the IPMA-D exam I built a study site for my fellow students and myself. My summary became 370 concepts as cards with spaced repetition: what I know well comes back later, what I get wrong comes back today. Plus 181 practice questions and a mock exam, with progress per competence area: Practice, People and Perspective." },
     title: "IPMA-D leersite",
     year: "Jaar 4",
     kind: "Eigen project",
@@ -54,6 +57,7 @@ export const recent = [
   },
   {
     id: "p-robotcel",
+    en: { title: "Robot cell at Van Rennes", tagline: "A robot, a frame, a conveyor belt", year: "Year 3", kind: "Internship", text: "During my internship at Van Rennes Industrial Automation I designed this robot cell myself in 3D: a FANUC M-410iB/300 on a raised base, with a steel frame and IPE beams on concrete slabs as its foundation. I also programmed and simulated robots. After my internship I stayed on, and I continue working on integrating a robot with a PLC." },
     title: "Robotcel bij Van Rennes",
     tagline: "Een robot, een frame, een transportband",
     year: "Jaar 3",
@@ -70,6 +74,7 @@ export const recent = [
   },
   {
     id: "p-greencycl",
+    en: { year: "Year 3", kind: "School project", text: "At GreenCycl, operators still placed medical plastic waste on the conveyor belt by hand. We designed a machine that takes this over: side arms with suction cups hold the box open, a V-knife cuts through the strapping bands and a linear actuator pushes the material into the line. I wrote the control logic in SFC and ladder logic. The proof of concept showed that it can be done with one operator instead of two, with much less direct contact with contaminated waste." },
     title: "GreenCycl",
     year: "Jaar 3",
     kind: "Schoolproject",
@@ -87,6 +92,7 @@ export const recent = [
   },
   {
     id: "p-auto",
+    en: { title: "Remote-controlled car", year: "Year 2", kind: "Own project", text: "Mario Kart, but for real. That was the idea behind this car: you drive it with your smartphone via an ESP32, and it comes with a working pit system. The bodywork is modelled on the BMW M Hybrid V8. Rotate it yourself in 3D below." },
     title: "Afstandbestuurbare auto",
     year: "Jaar 2",
     kind: "Eigen project",
@@ -102,6 +108,7 @@ export const recent = [
 export const older = [
   {
     id: "p-simrig",
+    en: { year: "Year 2", kind: "Own project", text: "A website where you put together your own racing simulator. I built the configurator entirely myself, with React.js and Node.js." },
     title: "Simrig",
     year: "Jaar 2",
     kind: "Eigen project",
@@ -115,6 +122,7 @@ export const older = [
   },
   {
     id: "p-sorteermachine",
+    en: { title: "Project Mechatronics and Structural Design", year: "Year 2", kind: "School project", text: "A machine that sorts cutting pots by size, with a tricky requirement: the pneumatic cylinder could not be loaded radially and could not derive its position from time or steps. We solved it with a Raspberry Pico and MicroPython." },
     title: "Project Mechatronica en Constructief Ontwerpen",
     year: "Jaar 2",
     kind: "Schoolproject",
@@ -129,6 +137,7 @@ export const older = [
   },
   {
     id: "p-heftafel",
+    en: { title: "Project Structural Design and Maintenance", year: "Year 1", kind: "School project", text: "My first real project, and straight away as project leader. We designed a lift table for motorcycles, calculated it for mechanical loading and produced the full set of drawings. The group finished with an 8." },
     title: "Project Constructief Ontwerpen en Maintenance",
     year: "Jaar 1",
     kind: "Schoolproject",
@@ -146,6 +155,7 @@ export const older = [
   },
   {
     id: "p-zonnepaneel",
+    en: { title: "Project Mechatronics", year: "Year 1", kind: "School project", text: "My very first machine: a device that cleans a solar panel, without water and without anyone having to step in. Programmed in Python on a Metro M0." },
     title: "Project Mechatronica",
     year: "Jaar 1",
     kind: "Schoolproject",

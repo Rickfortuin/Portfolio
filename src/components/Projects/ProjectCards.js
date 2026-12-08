@@ -1,23 +1,24 @@
 import React, { useEffect, useRef, useState } from "react";
 import HeliosAnim from "./HeliosAnim";
+import { useLang, inLang } from "../../i18n";
 import { BsGithub, BsYoutube, BsFillPencilFill, BsEasel, BsFileEarmarkText, BsGlobe2, BsBox, BsImage, BsPlayFill, BsLinkedin, BsFileEarmarkImage } from "react-icons/bs";
 
 const LINKS = {
-  code: { label: "Code", Icon: BsGithub },
-  verslag: { label: "Verslag", Icon: BsFileEarmarkText },
-  tekeningen: { label: "Tekeningen", Icon: BsFillPencilFill },
-  film: { label: "Film", Icon: BsYoutube },
-  presentatie: { label: "Presentatie", Icon: BsEasel },
-  website: { label: "Website", Icon: BsGlobe2 },
-  poster: { label: "Poster", Icon: BsFileEarmarkImage },
-  linkedin: { label: "Post op LinkedIn", Icon: BsLinkedin },
+  code: { label: "Code", en: "Code", Icon: BsGithub },
+  verslag: { label: "Verslag", en: "Report (Dutch)", Icon: BsFileEarmarkText },
+  tekeningen: { label: "Tekeningen", en: "Drawings", Icon: BsFillPencilFill },
+  film: { label: "Film", en: "Film", Icon: BsYoutube },
+  presentatie: { label: "Presentatie", en: "Presentation (Dutch)", Icon: BsEasel },
+  website: { label: "Website", en: "Website", Icon: BsGlobe2 },
+  poster: { label: "Poster", en: "Poster (Dutch)", Icon: BsFileEarmarkImage },
+  linkedin: { label: "Post op LinkedIn", en: "Post on LinkedIn", Icon: BsLinkedin },
 };
 
 let modelViewerLaden = null;
 const laadModelViewer = () => (modelViewerLaden = modelViewerLaden || import("@google/model-viewer"));
 
 /* Wat er onder de muis verschijnt: de Helios-animatie, een ingesloten pagina of het 3D-model. */
-function LivePreview({ hover, model, orbit, zoom, title, onReady }) {
+function LivePreview({ hover, model, orbit, zoom, title, onReady, en }) {
   const ref = useRef(null);
   const [mv, setMv] = useState(false);
 
@@ -56,12 +57,14 @@ function LivePreview({ hover, model, orbit, zoom, title, onReady }) {
       ></model-viewer>
     ) : null;
   if (hover && hover.iframe)
-    return <iframe src={hover.iframe} title={"Animatie: " + title} tabIndex={-1} loading="eager" onLoad={onReady} />;
+    return <iframe src={hover.iframe} title={(en ? "Animation: " : "Animatie: ") + title} tabIndex={-1} loading="eager" onLoad={onReady} />;
   return null;
 }
 
 function ProjectCard({ project, compact }) {
-  const { id, title, tagline, year, kind, img, logo, logoText, text, links, model, orbit, zoom, featured, hover } = project;
+  const { lang } = useLang();
+  const en = lang === "en";
+  const { id, title, tagline, year, kind, img, logo, logoText, text, links, model, orbit, zoom, featured, hover } = inLang(project, lang);
   const [show3d, setShow3d] = useState(false);
   const [ready, setReady] = useState(false);
   const [hot, setHot] = useState(false);
@@ -129,7 +132,7 @@ function ProjectCard({ project, compact }) {
           ready ? (
             <model-viewer
               src={model}
-              alt={"3D-model van " + title}
+              alt={(en ? "3D model of " : "3D-model van ") + title}
               camera-controls=""
               auto-rotate=""
               camera-orbit={orbit || "-40deg 72deg auto"}
@@ -141,7 +144,7 @@ function ProjectCard({ project, compact }) {
               class="pcard-3d"
             ></model-viewer>
           ) : (
-            <p className="pcard-loading">3D-model laden…</p>
+            <p className="pcard-loading">{en ? "Loading 3D model…" : "3D-model laden…"}</p>
           )
         ) : (
           <>
@@ -155,12 +158,12 @@ function ProjectCard({ project, compact }) {
             )}
             {hover && (
               <div className="pcard-live" aria-hidden="true">
-                {mounted && <LivePreview hover={hover} model={model} orbit={orbit} zoom={zoom} title={title} onReady={onReady} />}
+                {mounted && <LivePreview hover={hover} model={model} orbit={orbit} zoom={zoom} title={title} onReady={onReady} en={en} />}
               </div>
             )}
             {hover && (
               <span className="pcard-hint" aria-hidden="true">
-                {hover === "model" ? <BsBox /> : <BsPlayFill />} {hover === "model" ? "3D" : "Animatie"}
+                {hover === "model" ? <BsBox /> : <BsPlayFill />} {hover === "model" ? "3D" : en ? "Animation" : "Animatie"}
               </span>
             )}
           </>
@@ -178,11 +181,12 @@ function ProjectCard({ project, compact }) {
           <div className="pcard-links">
             {model && (
               <button type="button" className="plink plink-btn" onClick={toggle3d} aria-pressed={show3d}>
-                {show3d ? <BsImage aria-hidden="true" /> : <BsBox aria-hidden="true" />} {show3d ? "Toon foto" : "Bekijk in 3D"}
+                {show3d ? <BsImage aria-hidden="true" /> : <BsBox aria-hidden="true" />} {show3d ? (en ? "Show photo" : "Toon foto") : en ? "View in 3D" : "Bekijk in 3D"}
               </button>
             )}
             {links.map(({ type, href }) => {
-              const { label, Icon } = LINKS[type];
+              const { label: nl, en: enLabel, Icon } = LINKS[type];
+              const label = en ? enLabel : nl;
               return (
                 <a key={type} href={href} target="_blank" rel="noreferrer" className="plink">
                   <Icon aria-hidden="true" /> {label}

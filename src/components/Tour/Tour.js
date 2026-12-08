@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { TOURS } from "./tours";
+import { useLang, inLang } from "../../i18n";
 import cv from "../../Assets/CV Rick Fortuin-2026.pdf";
 
 const TourContext = createContext(null);
@@ -16,16 +17,18 @@ const UI = {
     endEyebrow: "Einde rondleiding", thanks: "Bedankt voor het kijken", seeking: "Van februari tot en met juli 2027 zoek ik een afstudeerstage.",
     wouldLike: (c) => ` Ik zou die graag bij ${c} doen.`, meet: " Laten we kennismaken.", cv: "Download mijn cv",
     other: "Andere rondleiding kiezen", again: "Opnieuw bekijken", close: "Sluiten", language: "Taal",
+    chooserEyebrow: "Rondleiding", chooserTitle: "Waar wil je meer over weten?", resume: (n, a, b) => `Verder met ${n.toLowerCase()} · stap ${a} van ${b} →`,
+    meta: (n) => `${n} stappen · ±1 minuut`,
   },
   en: {
     stop: "Stop", play: "▶ Play", pause: "❚❚ Pause", prev: "Back", next: "Next", done: "Finish", stepOf: "Step",
     endEyebrow: "End of the tour", thanks: "Thank you for watching", seeking: "From February to July 2027 I am looking for a graduation internship.",
     wouldLike: (c) => ` I would love to do it at ${c}.`, meet: " Let's get acquainted.", cv: "Download my CV (Dutch)",
     other: "Choose another tour", again: "Watch again", close: "Close", language: "Language",
+    chooserEyebrow: "Tour", chooserTitle: "What would you like to know more about?", resume: (n, a, b) => `Continue the ${n.toLowerCase()} · step ${a} of ${b} →`,
+    meta: (n) => `${n} steps · ±1 minute`,
   },
 };
-// tour of stap in de gekozen taal: velden onder en: vervangen de Nederlandse
-export const inLang = (o, lang) => (o && lang !== "nl" && o[lang] ? { ...o, ...o[lang] } : o);
 const hasLang = (tour, lang) => !!(tour && (tour[lang] || tour.steps.some((st) => st[lang])));
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -117,7 +120,7 @@ export function TourProvider({ children }) {
   const [step, setStepState] = useState(0);
   const [ended, setEnded] = useState(null);
   const location = useLocation();
-  const [lang, setLang] = useState(() => (new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "nl"));
+  const { lang, setLang } = useLang();
 
   const setStep = useCallback((s) => setStepState(s), []);
   const openChooser = useCallback(() => setChooser(true), []);
@@ -141,8 +144,11 @@ export function TourProvider({ children }) {
 
   // rondleiding openen via de link, bijvoorbeeld ?tour=haskoning
   useEffect(() => {
-    const key = new URLSearchParams(location.search).get("tour");
+    const q = new URLSearchParams(location.search);
+    const key = q.get("tour");
     if (key && TOURS[key]) {
+      // een bedrijfslink zonder taal opent in de taal van de rondleiding
+      if (!q.get("lang") && !hasLang(TOURS[key], "en")) setLang("nl");
       const t = setTimeout(() => start(key), 900);
       return () => clearTimeout(t);
     }
@@ -152,7 +158,7 @@ export function TourProvider({ children }) {
   return (
     <TourContext.Provider value={{ openChooser }}>
       {children}
-      {chooser && <Chooser onPick={start} onClose={() => setChooser(false)} />}
+      {chooser && <Chooser onPick={start} onClose={() => setChooser(false)} lang={lang} />}
       {tourKey && (
         <TourRunner
           key={tourKey}
@@ -162,6 +168,7 @@ export function TourProvider({ children }) {
           onStop={stop}
           onFinish={finish}
           lang={hasLang(TOURS[tourKey], lang) ? lang : "nl"}
+          siteLang={lang}
           setLang={hasLang(TOURS[tourKey], "en") ? setLang : null}
         />
       )}
@@ -189,7 +196,8 @@ function useEscape(fn) {
   }, [fn]);
 }
 
-function Chooser({ onPick, onClose }) {
+function Chooser({ onPick, onClose, lang }) {
+  const t = UI[lang];
   const first = useRef(null);
   const saved = load();
   const resume = saved && TOURS[saved.key] && saved.step > 0 ? saved : null;
@@ -201,26 +209,29 @@ function Chooser({ onPick, onClose }) {
   return (
     <div className="tour-backdrop" onClick={onClose}>
       <div className="chooser" role="dialog" aria-modal="true" aria-labelledby="chooser-title" onClick={(e) => e.stopPropagation()}>
-        <p className="eyebrow">Rondleiding</p>
-        <h2 id="chooser-title" className="section-title">Waar wil je meer over weten?</h2>
+        <p className="eyebrow">{t.chooserEyebrow}</p>
+        <h2 id="chooser-title" className="section-title">{t.chooserTitle}</h2>
         {resume && (
           <button type="button" className="chooser-resume" onClick={() => onPick(resume.key, resume.step)}>
-            Verder met {TOURS[resume.key].name.toLowerCase()} · stap {resume.step + 1} van {TOURS[resume.key].steps.length} →
+            {t.resume(inLang(TOURS[resume.key], lang).name, resume.step + 1, TOURS[resume.key].steps.length)}
           </button>
         )}
         <div className="chooser-grid">
           {Object.entries(TOURS)
             .filter(([, t]) => !t.hidden)
-            .map(([key, t], i) => (
-              <button key={key} ref={i === 0 ? first : null} type="button" className={"chooser-card is-" + t.color} onClick={() => onPick(key)}>
-                <span className="chooser-name">{t.name}</span>
-                <span className="chooser-blurb">{t.blurb}</span>
-                <span className="chooser-meta">{t.steps.length} stappen · ±1 minuut</span>
-              </button>
-            ))}
+            .map(([key, raw], i) => {
+              const tr = inLang(raw, lang);
+              return (
+                <button key={key} ref={i === 0 ? first : null} type="button" className={"chooser-card is-" + tr.color} onClick={() => onPick(key)}>
+                  <span className="chooser-name">{tr.name}</span>
+                  <span className="chooser-blurb">{tr.blurb}</span>
+                  <span className="chooser-meta">{t.meta(tr.steps.length)}</span>
+                </button>
+              );
+            })}
         </div>
         <button type="button" className="chooser-close" onClick={onClose}>
-          Sluiten
+          {t.close}
         </button>
       </div>
     </div>
@@ -281,7 +292,7 @@ function EndCard({ tour, lang, onClose, onOther, onRestart }) {
   );
 }
 
-function TourRunner({ tour: rawTour, step, setStep, onStop, onFinish, lang, setLang }) {
+function TourRunner({ tour: rawTour, step, setStep, onStop, onFinish, lang, setLang, siteLang }) {
   const tour = inLang(rawTour, lang);
   const t = UI[lang];
   const navigate = useNavigate();
@@ -294,6 +305,7 @@ function TourRunner({ tour: rawTour, step, setStep, onStop, onFinish, lang, setL
   const elRef = useRef(null);
   const cardRef = useRef(null);
   const touch = useRef(null);
+  const hlCleanup = useRef(() => {});
   const s = inLang(tour.steps[step], lang);
   const last = step === tour.steps.length - 1;
   const dwell = s.media ? DWELL + 6000 : DWELL;
@@ -333,7 +345,11 @@ function TourRunner({ tour: rawTour, step, setStep, onStop, onFinish, lang, setL
       setTimeout(() => {
         if (cancelled) return;
         measure();
-        cleanup = highlight(el, s.highlight);
+        // woorden oplichten in de taal waarin de pagina nu staat
+        const raw = tour.steps[step];
+        const hl = siteLang === "en" ? (raw.en && raw.en.highlight) || raw.hlEn || raw.highlight : raw.highlight;
+        cleanup = highlight(el, hl);
+        hlCleanup.current = cleanup;
         if (s.action === "live") window.dispatchEvent(new CustomEvent("tour-live", { detail: el.id }));
         if (s.action === "open3d") {
           const b = [...el.querySelectorAll("button")].find((x) => x.textContent.includes("3D") && x.getAttribute("aria-pressed") !== "true");
@@ -347,7 +363,7 @@ function TourRunner({ tour: rawTour, step, setStep, onStop, onFinish, lang, setL
       if (s.action === "live") window.dispatchEvent(new CustomEvent("tour-live", { detail: null }));
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, location.pathname]);
+  }, [step, location.pathname, siteLang]);
 
   useEffect(() => {
     window.addEventListener("scroll", measure, { passive: true });
@@ -470,7 +486,17 @@ function TourRunner({ tour: rawTour, step, setStep, onStop, onFinish, lang, setL
               {setLang && (
                 <span className="tour-lang" role="group" aria-label={t.language}>
                   {["nl", "en"].map((l) => (
-                    <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
+                    <button
+                      key={l}
+                      type="button"
+                      aria-pressed={lang === l}
+                      onClick={() => {
+                        // eerst de gemarkeerde woorden weghalen, dan pas de tekst van de pagina wisselen
+                        hlCleanup.current();
+                        hlCleanup.current = () => {};
+                        setLang(l);
+                      }}
+                    >
                       {l.toUpperCase()}
                     </button>
                   ))}
