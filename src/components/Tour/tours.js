@@ -214,6 +214,63 @@ export const TOURS = {
       S.campus("Voor de AI Datacampus maakte ik een interactieve presentatie met een werkende demo van het campusplatform. Open de demo hieronder en klik zelf rond.", { title: "Enthousiasmeren met een demo", media: undefined, action: "live", link: { href: P + "/ai-datacampus.html#21", label: "Open de werkende demo" } }),
     ],
   },
+  huisman: {
+    hidden: true,
+    company: "Huisman",
+    name: "Rondleiding voor Huisman",
+    short: "Huisman",
+    color: "blue",
+    en: { name: "Tour for Huisman" },
+    steps: [
+      {
+        route: "/", target: "#hero", title: "Welkom, Huisman",
+        text: "Fijn dat u kijkt. Huisman ontwerpt en bouwt zwaar hijs- en offshorematerieel, van kranen en lieren tot pipelay- en boorinstallaties, en levert dat compleet op vanuit Schiedam. Daar komen constructie, aandrijving en besturing samen. Dat is precies de combinatie waarin ik mij als werktuigbouwkundige met automatisering heb gespecialiseerd.",
+        en: { title: "Welcome, Huisman", text: "Thank you for taking a look. Huisman designs and builds heavy lifting and offshore equipment, from cranes and winches to pipelay and drilling systems, and delivers it complete from Schiedam. That is where structural design, drives and control systems come together. It is exactly the combination I specialised in as a mechanical engineer with a focus on automation. The site itself is in Dutch, so this tour guides you through it in English." },
+      },
+      S.heftafel("Een heftafel voor motorfietsen, met een gelast frame van S235-staal. Ik rekende hem door op mechanische belasting met een veiligheidsfactor van 1,5 en tekende hem volledig uit, klaar om in serie te maken. Ik was ook projectleider. Hieronder ziet u het 3D-model uit de eindpresentatie.", {
+        media: HEFTAFEL_MORPH,
+        en: {
+          title: "Structure and strength",
+          text: "A lift table for motorcycles with a welded frame of S235 steel. I calculated it for mechanical loading with a safety factor of 1.5 and produced the full set of drawings, ready for series production. I was also the project leader. Below you see the 3D model from the final presentation.",
+          media: { ...HEFTAFEL_MORPH, label: "Clip from the final presentation: the 3D model in motion" },
+          stats: [
+            { value: 450, prefix: "> ", suffix: " kg", label: "load capacity" },
+            { value: 650, label: "units in series" },
+          ],
+        },
+      }),
+      S.robotcel("Tijdens mijn stage bij Van Rennes ontwierp ik deze robotcel in 3D: een FANUC M-410iB/300 op een verhoogde voet, met een stalen frame en IPE-balken als fundering. Het model draait nu voor u, en u kunt het zelf ronddraaien.", {
+        en: { title: "Designing a robot cell", text: "During my internship at Van Rennes I designed this robot cell in 3D: a FANUC M-410iB/300 on a raised base, with a steel frame and IPE beams as its foundation. The model is rotating for you now, and you can turn it yourself." },
+      }),
+      {
+        route: "/project", target: "#p-robotcel", title: "De robotcel in het echt",
+        text: "En zo ziet hij er in het echt uit. Van Rennes deelde deze video van de werkende cel op LinkedIn.",
+        media: ROBOTCEL_VIDEO,
+        en: { title: "The robot cell in real life", text: "And this is what it looks like in real life. Van Rennes shared this video of the working cell on LinkedIn.", media: { ...ROBOTCEL_VIDEO, label: "Video by Van Rennes on LinkedIn" } },
+      },
+      S.vanRennes("Na mijn stage ben ik bij Van Rennes blijven werken. Ik koppel er een robot aan een PLC, bouw calculatietools in VBA en Python en analyseerde data van het elektriciteitsnet. Ook diagnosticeerde ik een IoT-PLC, waardoor er weer zicht kwam op de technische staat van een containerbatterij.", {
+        title: "Besturing en diagnose in de praktijk",
+        en: { title: "Controls and diagnostics in practice", text: "After my internship I stayed on at Van Rennes. I integrate a robot with a PLC, build calculation tools in VBA and Python and analysed data from the electricity grid. I also diagnosed an IoT PLC, which made the technical condition of a container battery visible again." },
+      }),
+      {
+        route: "/about", target: "#xp-tru-marine", title: "Handen aan maritieme techniek",
+        text: "Bij Tru-Marine werkte ik als monteur aan scheepsturbo's: demonteren, reinigen, inspecteren en weer monteren. Zo leerde ik zwaar maritiem materieel ook van binnen kennen.",
+        highlight: ["Tru-Marine · Rotterdam", "scheepsturbo’s"],
+        en: { title: "Hands-on with marine equipment", text: "At Tru-Marine I worked as a mechanic on ship turbochargers: dismantling, cleaning, inspecting and reassembling them. That is how I got to know heavy marine equipment from the inside as well." },
+      },
+      S.greencycl("Voor GreenCycl ontwierpen we een machine die de toevoer naar een granulaatlijn automatiseert, met zuignappen, een V-mes en een lineaire actuator. Ik schreef de besturing in SFC en ladderlogica, tot een werkend proof of concept. Het 3D-model draait nu voor u.", {
+        title: "Van idee tot werkende machine",
+        action: "open3d",
+        en: { title: "From idea to working machine", text: "For GreenCycl we designed a machine that automates the feed to a granulate line, with suction cups, a V-knife and a linear actuator. I wrote the control logic in SFC and ladder logic, up to a working proof of concept. The 3D model is rotating for you now.", stats: [{ text: "From 2 operators to 1" }] },
+      }),
+      {
+        route: "/about", target: "#certificaten", title: "Veilig werken op locatie",
+        text: "Met VCA VOL ken ik de basis van veilig werken op locatie. Daarnaast bereid ik me voor op IPMA-D, voor projectmatig werken in grote projecten.",
+        highlight: ["VCA VOL", "IPMA-D"],
+        en: { title: "Working safely on site", text: "With VCA VOL, the Dutch safety certificate for working on site, I know the basics of working safely on location. I am also preparing for IPMA-D, for working in large projects. And I hold the Cambridge First Certificate in English." },
+      },
+    ],
+  },
 };
 
 // oude link blijft werken

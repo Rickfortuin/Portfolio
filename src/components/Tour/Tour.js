@@ -9,6 +9,25 @@ export const useTour = () => useContext(TourContext);
 const PAD = 10;
 const STORE = "rf-tour-progress";
 const DWELL = 8000; // ms per stap bij automatisch afspelen
+// teksten van de rondleiding zelf, per taal
+const UI = {
+  nl: {
+    stop: "Stoppen", play: "▶ Afspelen", pause: "❚❚ Pauze", prev: "Vorige", next: "Volgende", done: "Afronden", stepOf: "Stap",
+    endEyebrow: "Einde rondleiding", thanks: "Bedankt voor het kijken", seeking: "Van februari tot en met juli 2027 zoek ik een afstudeerstage.",
+    wouldLike: (c) => ` Ik zou die graag bij ${c} doen.`, meet: " Laten we kennismaken.", cv: "Download mijn cv",
+    other: "Andere rondleiding kiezen", again: "Opnieuw bekijken", close: "Sluiten", language: "Taal",
+  },
+  en: {
+    stop: "Stop", play: "▶ Play", pause: "❚❚ Pause", prev: "Back", next: "Next", done: "Finish", stepOf: "Step",
+    endEyebrow: "End of the tour", thanks: "Thank you for watching", seeking: "From February to July 2027 I am looking for a graduation internship.",
+    wouldLike: (c) => ` I would love to do it at ${c}.`, meet: " Let's get acquainted.", cv: "Download my CV (Dutch)",
+    other: "Choose another tour", again: "Watch again", close: "Close", language: "Language",
+  },
+};
+// tour of stap in de gekozen taal: velden onder en: vervangen de Nederlandse
+export const inLang = (o, lang) => (o && lang !== "nl" && o[lang] ? { ...o, ...o[lang] } : o);
+const hasLang = (tour, lang) => !!(tour && (tour[lang] || tour.steps.some((st) => st[lang])));
+
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const load = () => {
@@ -98,6 +117,7 @@ export function TourProvider({ children }) {
   const [step, setStepState] = useState(0);
   const [ended, setEnded] = useState(null);
   const location = useLocation();
+  const [lang, setLang] = useState(() => (new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "nl"));
 
   const setStep = useCallback((s) => setStepState(s), []);
   const openChooser = useCallback(() => setChooser(true), []);
@@ -133,10 +153,22 @@ export function TourProvider({ children }) {
     <TourContext.Provider value={{ openChooser }}>
       {children}
       {chooser && <Chooser onPick={start} onClose={() => setChooser(false)} />}
-      {tourKey && <TourRunner key={tourKey} tour={TOURS[tourKey]} step={step} setStep={setStep} onStop={stop} onFinish={finish} />}
+      {tourKey && (
+        <TourRunner
+          key={tourKey}
+          tour={TOURS[tourKey]}
+          step={step}
+          setStep={setStep}
+          onStop={stop}
+          onFinish={finish}
+          lang={hasLang(TOURS[tourKey], lang) ? lang : "nl"}
+          setLang={hasLang(TOURS[tourKey], "en") ? setLang : null}
+        />
+      )}
       {ended && (
         <EndCard
-          tour={TOURS[ended]}
+          tour={inLang(TOURS[ended], lang)}
+          lang={hasLang(TOURS[ended], lang) ? lang : "nl"}
           onClose={() => setEnded(null)}
           onOther={() => {
             setEnded(null);
@@ -195,7 +227,8 @@ function Chooser({ onPick, onClose }) {
   );
 }
 
-function EndCard({ tour, onClose, onOther, onRestart }) {
+function EndCard({ tour, lang, onClose, onOther, onRestart }) {
+  const t = UI[lang];
   const ref = useRef(null);
   useEffect(() => {
     ref.current && ref.current.focus();
@@ -213,16 +246,17 @@ function EndCard({ tour, onClose, onOther, onRestart }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="endcard-band">
-          <p className="eyebrow">Einde rondleiding</p>
-          <h2 id="end-title">{tour.company ? `Bedankt voor het kijken, ${tour.company}` : "Bedankt voor het kijken"}</h2>
+          <p className="eyebrow">{t.endEyebrow}</p>
+          <h2 id="end-title">{tour.company ? `${t.thanks}, ${tour.company}` : t.thanks}</h2>
           <p>
-            Van februari tot en met juli 2027 zoek ik een afstudeerstage.
-            {tour.company ? ` Ik zou die graag bij ${tour.company} doen.` : ""} Laten we kennismaken.
+            {t.seeking}
+            {tour.company ? t.wouldLike(tour.company) : ""}
+            {t.meet}
           </p>
         </div>
         <div className="endcard-actions">
           <a className="btn-solid" href={cv} target="_blank" rel="noreferrer">
-            Download mijn cv
+            {t.cv}
           </a>
           <a className="end-link" href="mailto:rick.j.fortuin@gmail.com">
             rick.j.fortuin@gmail.com
@@ -233,13 +267,13 @@ function EndCard({ tour, onClose, onOther, onRestart }) {
         </div>
         <div className="endcard-more">
           <button type="button" onClick={onOther}>
-            Andere rondleiding kiezen
+            {t.other}
           </button>
           <button type="button" onClick={onRestart}>
-            Opnieuw bekijken
+            {t.again}
           </button>
           <button type="button" onClick={onClose}>
-            Sluiten
+            {t.close}
           </button>
         </div>
       </div>
@@ -247,7 +281,9 @@ function EndCard({ tour, onClose, onOther, onRestart }) {
   );
 }
 
-function TourRunner({ tour, step, setStep, onStop, onFinish }) {
+function TourRunner({ tour: rawTour, step, setStep, onStop, onFinish, lang, setLang }) {
+  const tour = inLang(rawTour, lang);
+  const t = UI[lang];
   const navigate = useNavigate();
   const location = useLocation();
   const [rect, setRect] = useState(null);
@@ -258,7 +294,7 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
   const elRef = useRef(null);
   const cardRef = useRef(null);
   const touch = useRef(null);
-  const s = tour.steps[step];
+  const s = inLang(tour.steps[step], lang);
   const last = step === tour.steps.length - 1;
   const dwell = s.media ? DWELL + 6000 : DWELL;
 
@@ -423,14 +459,26 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
           role="dialog"
           aria-live="polite"
           aria-label={tour.name}
+          lang={lang}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
           key={"c" + step}
         >
           <div className="tour-head">
             <span>{tour.short}</span>
-            <span>
-              {step + 1} / {tour.steps.length}
+            <span className="tour-head-right">
+              {setLang && (
+                <span className="tour-lang" role="group" aria-label={t.language}>
+                  {["nl", "en"].map((l) => (
+                    <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
+                      {l.toUpperCase()}
+                    </button>
+                  ))}
+                </span>
+              )}
+              <span>
+                {step + 1} / {tour.steps.length}
+              </span>
             </span>
           </div>
           <div className="tour-dots" aria-label="Stappen">
@@ -439,7 +487,7 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
                 key={i}
                 type="button"
                 aria-current={i === step ? "step" : undefined}
-                aria-label={`Stap ${i + 1}: ${st.title}`}
+                aria-label={`${t.stepOf} ${i + 1}: ${inLang(st, lang).title}`}
                 className={"tour-dot" + (i < step ? " is-done" : i === step ? " is-now" : "")}
                 onClick={() => setStep(i)}
               />
@@ -472,20 +520,20 @@ function TourRunner({ tour, step, setStep, onStop, onFinish }) {
           <div className="tour-actions">
             <div>
               <button type="button" className="tour-skip" onClick={onStop}>
-                Stoppen
+                {t.stop}
               </button>
               <button type="button" className="tour-skip" onClick={() => setPlaying(!playing)} aria-pressed={playing}>
-                {playing ? "❚❚ Pauze" : "▶ Afspelen"}
+                {playing ? t.pause : t.play}
               </button>
             </div>
             <div>
               {step > 0 && (
                 <button type="button" className="tour-btn is-ghost" onClick={goPrev}>
-                  Vorige
+                  {t.prev}
                 </button>
               )}
               <button type="button" className="tour-btn" onClick={goNext}>
-                {last ? "Afronden" : "Volgende"}
+                {last ? t.done : t.next}
               </button>
             </div>
           </div>

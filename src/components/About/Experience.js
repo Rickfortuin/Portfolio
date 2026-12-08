@@ -24,6 +24,7 @@ const werk = [
   },
   {
     periode: "06/2024 – 08/2024",
+    id: "xp-tru-marine",
     titel: "Monteur",
     plek: "Tru-Marine · Rotterdam",
     punten: [
@@ -57,9 +58,9 @@ const certificaten = [
   ["IPMA-D", "in voorbereiding"],
 ];
 
-function Item({ periode, titel, plek, punten, embed }) {
+function Item({ id, periode, titel, plek, punten, embed }) {
   return (
-    <div className="xp-item reveal">
+    <div id={id} className="xp-item reveal">
       <div className="xp-date">{periode}</div>
       <div>
         <div className="xp-title">{titel}</div>
